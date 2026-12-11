@@ -1,0 +1,19 @@
+JADWAL KEGIATAN - PAKET PWA
+
+Isi:
+- index.html: aplikasi
+- manifest.webmanifest: identitas aplikasi
+- sw.js: cache offline
+- icon-192.png dan icon-512.png: ikon aplikasi
+
+PENTING:
+Agar bisa dipasang sebagai aplikasi PWA melalui Chrome, unggah ISI folder ini ke hosting HTTPS
+(misalnya GitHub Pages atau layanan static hosting). Jangan buka index.html langsung dari file://,
+karena PWA/service worker tidak bisa dipasang dari file lokal.
+
+Setelah hosting:
+1. Buka alamat HTTPS situs di Chrome Android.
+2. Tunggu halaman selesai dimuat.
+3. Tekan menu ⋮ Chrome.
+4. Pilih 'Install app' atau 'Tambahkan ke layar utama' jika ditawarkan.
+5. Konfirmasi pemasangan.

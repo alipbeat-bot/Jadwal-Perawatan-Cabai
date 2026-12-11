@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245a73">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">
+<title>Jadwal Kegiatan</title>
+<style>
+:root{--blue:#245a73;--teal:#347c91;--bg:#f3f6f8;--ink:#19313d;--muted:#657984;--line:#dce5e9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--blue);color:#fff;padding:20px 18px 22px;border-radius:0 0 22px 22px}
+.headrow{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}.mark{width:36px;height:36px;border-radius:11px;background:#ffffff20;display:grid;place-items:center;font-size:20px}
+h1{font-size:23px;margin:15px 0 3px}.sub{color:#d5e5eb;font-size:13px}
+main{max-width:760px;margin:auto;padding:15px 14px 36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
+.stat,.panel,.item{background:var(--white);border:1px solid var(--line);border-radius:15px}
+.stat{padding:13px 15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:2px}
+.panel{padding:15px;margin-top:13px}.panel h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}
+input,textarea{width:100%;border:1px solid #cbd8de;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #347c9118}
+button{border:0;border-radius:10px;padding:11px 14px;font:600 14px system-ui;cursor:pointer}
+.primary{background:var(--teal);color:white;width:100%;margin-top:14px}.secondary{background:#e9f1f4;color:var(--blue)}.danger{background:#fff0ef;color:#a33129}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.toolbar{display:flex;gap:8px;align-items:center}.toolbar input{flex:1;min-width:0}
+.item{padding:13px;margin-top:9px}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.num{font-size:12px;color:var(--muted)}.date{font-size:12px;color:var(--muted)}
+.activity{font-weight:700;margin:5px 0}.active{font-size:13px;color:#526b77}
+.itembuttons{display:flex;gap:7px;margin-top:10px}.itembuttons button{padding:8px 11px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:24px 8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="headrow"><div class="mark">▦</div><div>CATATAN KEGIATAN</div></div>
+ <h1>Jadwal Kegiatan</h1>
+ <div class="sub">Catat kegiatan dan jenis bahan aktif dalam satu tempat.</div>
+</header>
+<main>
+ <section class="stats">
+  <div class="stat"><small>Total catatan</small><strong id="total">0</strong></div>
+  <div class="stat"><small>Kegiatan hari ini</small><strong id="today">0</strong></div>
+ </section>
+ <section class="panel" id="formPanel">
+  <h2 id="formTitle">Tambah kegiatan</h2>
+  <form id="entryForm">
+   <div class="formgrid">
+    <div><label for="date">Tanggal</label><input id="date" type="date" required></div>
+    <div><label for="activity">Kegiatan</label><input id="activity" maxlength="160" placeholder="Contoh: Penyemprotan tanaman" required></div>
+    <div class="full"><label for="ingredient">Jenis Bahan Aktif</label><input id="ingredient" maxlength="160" placeholder="Contoh: Fungisida – mankozeb" required></div>
+   </div>
+   <button class="primary" type="submit" id="saveBtn">Simpan kegiatan</button>
+   <div class="actions hidden" id="cancelWrap"><button class="secondary" type="button" id="cancelEdit">Batal edit</button></div>
+  </form>
+ </section>
+ <section class="panel">
+  <h2>Daftar kegiatan</h2>
+  <div class="toolbar"><input id="search" type="search" placeholder="Cari kegiatan atau bahan aktif…"><button class="secondary" id="exportBtn" type="button">Ekspor Excel</button></div>
+  <div id="list"></div>
+  <div class="actions">
+   <button class="secondary" id="backupBtn" type="button">Cadangkan data</button>
+   <button class="secondary" id="restoreBtn" type="button">Pulihkan data</button>
+   <input class="hidden" id="restoreFile" type="file" accept="application/json">
+  </div>
+ </section>
+ <footer>Data disimpan di penyimpanan browser HP ini. Ekspor cadangan secara berkala agar data aman.</footer>
+</main>
+<script>
+(()=>{
+ const KEY='jadwal_kegiatan_v1';
+ let records=[], editId=null;
+ const $=id=>document.getElementById(id);
+ const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}}
+ function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+ function sorted(){return [...records].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)}
+ function render(){
+  $('total').textContent=records.length;
+  $('today').textContent=records.filter(x=>x.date===todayISO()).length;
+  const q=$('search').value.trim().toLowerCase();
+  const rows=sorted().filter(x=>(x.activity+' '+x.ingredient+' '+x.date).toLowerCase().includes(q));
+  $('list').innerHTML=rows.length?rows.map((x,i)=>`<article class="item">
+   <div class="itemtop"><span class="num">No. ${i+1}</span><span class="date">${esc(formatDate(x.date))}</span></div>
+   <div class="activity">${esc(x.activity)}</div><div class="active">Jenis bahan aktif: ${esc(x.ingredient)}</div>
+   <div class="itembuttons"><button class="secondary" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-delete="${esc(x.id)}">Hapus</button></div>
+  </article>`).join(''):'<div class="empty">Belum ada catatan. Tambahkan kegiatan melalui formulir di atas.</div>';
+ }
+ function formatDate(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+ function resetForm(){editId=null;$('entryForm').reset();$('date').value=todayISO();$('formTitle').textContent='Tambah kegiatan';$('saveBtn').textContent='Simpan kegiatan';$('cancelWrap').classList.add('hidden')}
+ $('entryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data={date:$('date').value,activity:$('activity').value.trim(),ingredient:$('ingredient').value.trim()};
+  if(!data.date||!data.activity||!data.ingredient)return;
+  if(editId){const i=records.findIndex(x=>x.id===editId);if(i>=0)records[i]={...records[i],...data}}
+  else records.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),...data,created:Date.now()});
+  persist();resetForm();
+ });
+ $('list').addEventListener('click',e=>{
+  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+  if(edit){const x=records.find(r=>r.id===edit.dataset.edit);if(!x)return;editId=x.id;$('date').value=x.date;$('activity').value=x.activity;$('ingredient').value=x.ingredient;$('formTitle').textContent='Edit kegiatan';$('saveBtn').textContent='Simpan perubahan';$('cancelWrap').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'});}
+  if(del){const x=records.find(r=>r.id===del.dataset.delete);if(x&&confirm('Hapus catatan "'+x.activity+'"?')){records=records.filter(r=>r.id!==x.id);persist();if(editId===x.id)resetForm()}}
+ });
+ $('cancelEdit').onclick=resetForm;
+ $('search').addEventListener('input',render);
+ // Excel-compatible .xls file (HTML table format, opens in Excel and spreadsheet apps).
+ $('exportBtn').onclick=()=>{
+  if(!records.length){alert('Belum ada data untuk diekspor.');return}
+  const data=sorted();
+  const cell=v=>`<td>${esc(v)}</td>`;
+  const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>\n</body></html>`;
+  const blob=new Blob(['\ufeff',table],{type:'application/vnd.ms-excel;charset=utf-8'});
+  download(blob,'Jadwal_Kegiatan_'+todayISO()+'.xls');
+ };
+ function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+ $('backupBtn').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});download(blob,'Cadangan_Jadwal_Kegiatan_'+todayISO()+'.json')};
+ $('restoreBtn').onclick=()=>$('restoreFile').click();
+ $('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed)||!parsed.every(x=>x.date&&x.activity&&x.ingredient))throw Error();if(confirm('Pulihkan cadangan? Data yang ada akan diganti.')){records=parsed;persist();alert('Data berhasil dipulihkan.')}}catch{alert('File cadangan tidak valid.')}e.target.value=''};
+ load();$('date').value=todayISO();render();
+})();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>\n</body>
+</html>
