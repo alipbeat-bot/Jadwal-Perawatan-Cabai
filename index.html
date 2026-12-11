@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#245a73">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#245a73">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Jadwal Kegiatan</title>
 <style>
 :root{--blue:#245a73;--teal:#347c91;--bg:#f3f6f8;--ink:#19313d;--muted:#657984;--line:#dce5e9;--white:#fff}
@@ -111,7 +113,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
   if(!records.length){alert('Belum ada data untuk diekspor.');return}
   const data=sorted();
   const cell=v=>`<td>${esc(v)}</td>`;
-  const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>\n</body></html>`;
+  const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
+</body></html>`;
   const blob=new Blob(['\ufeff',table],{type:'application/vnd.ms-excel;charset=utf-8'});
   download(blob,'Jadwal_Kegiatan_'+todayISO()+'.xls');
  };
@@ -122,5 +126,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
  load();$('date').value=todayISO();render();
 })();
 </script>
-<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>\n</body>
+
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
+</body>
 </html>
