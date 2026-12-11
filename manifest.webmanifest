@@ -1,7 +1,7 @@
 {
-  "name": "Jadwal Kegiatan",
-  "short_name": "Jadwal",
-  "description": "Catatan kegiatan dan jenis bahan aktif",
+  "name": "Alip Cabai",
+"short_name": "Alip Cabai",
+"description": "Catatan kegiatan perawatan tanaman cabai",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
