@@ -114,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
   const data=sorted();
   const cell=v=>`<td>${esc(v)}</td>`;
   const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table>
-<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
+
 </body></html>`;
   const blob=new Blob(['\ufeff',table],{type:'application/vnd.ms-excel;charset=utf-8'});
   download(blob,'Jadwal_Kegiatan_'+todayISO()+'.xls');
