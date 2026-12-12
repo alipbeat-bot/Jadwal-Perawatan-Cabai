@@ -1,4 +1,4 @@
-const CACHE = 'jadwal-kegiatan-v7';
+const CACHE = 'jadwal-kegiatan-v8';
 const FILES = [
   './index.html',
   './manifest.webmanifest',
