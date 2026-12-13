@@ -41,6 +41,215 @@ label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}input,selec
 .forecast-empty{grid-column:1/-1;color:var(--muted);font-size:12px;padding:8px 0}
 .weather-actions{margin-top:12px}
 .weather-actions button{width:100%}
+:root{
+  --navy:#064f3c;
+  --blue:#087653;
+  --teal:#15966f;
+  --bg:#edf4f0;
+  --ink:#183a30;
+  --muted:#6d8178;
+  --line:#dce9e2;
+  --soft:#e6f3ed;
+  --danger:#a83d3d;
+  --shadow:0 8px 24px rgba(12,68,48,.075);
+}
+
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:116px;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,input,select,textarea{font:inherit}
+button{border-radius:14px;padding:13px 16px;font-weight:750}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(21,150,111,.25);
+  outline-offset:2px;
+}
+
+/* Header hijau seperti referensi */
+.hero{
+  background:linear-gradient(145deg,#064b38 0%,#087451 62%,#159477 100%);
+  color:#fff;
+  padding:25px 20px 29px;
+  border-radius:0 0 30px 30px;
+  box-shadow:0 10px 28px rgba(4,70,48,.13);
+}
+.brand{font-size:25px;letter-spacing:-.4px;font-weight:850}
+.brand span{font-size:30px;margin-right:8px}
+.tagline{color:#d8eee4;font-size:14px;margin:5px 0 20px}
+.age-card{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.23);
+  border-radius:20px;
+  padding:17px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.age-label{font-size:14px;color:#e4f3ec}
+.age-line{gap:12px;margin:7px 0}
+.age-number{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:-1px}
+.phase{padding:7px 11px;font-size:12px}
+.plant-date{font-size:14px;color:#e2f1e9}
+
+/* Lebar konten dan kartu */
+main{max-width:760px;margin:auto;padding:17px 15px}
+.panel,.stat{
+  background:#fff;
+  border:1px solid rgba(220,233,226,.8);
+  border-radius:19px;
+  box-shadow:var(--shadow);
+}
+.panel{padding:18px;margin:12px 0}
+.panel h2{font-size:18px;line-height:1.3;font-weight:800;margin:0 0 13px}
+.panel-head{gap:12px}
+.stats{gap:12px;margin:3px 0 13px}
+.stat{min-height:120px;padding:17px}
+.stat-icon{font-size:25px;color:var(--teal)}
+.stat strong{font-size:34px;line-height:1.1;margin:8px 0 5px;font-weight:850}
+.stat small{font-size:14px;color:var(--muted)}
+
+/* Kartu cuaca lebih dominan dan mudah dibaca */
+.weather-panel{
+  background:linear-gradient(155deg,#fff 48%,#f0f8f3);
+  border:1px solid #d7e9df;
+  padding:19px;
+}
+.weather-panel h2{font-size:18px}
+.weather-place{font-size:14px;margin:0 0 5px}
+.weather-main{padding:9px 4px 17px}
+.weather-temp{font-size:48px;font-weight:900;letter-spacing:-1.4px;color:#07583f}
+.weather-desc{font-size:14px;margin-top:6px}
+.weather-symbol{font-size:57px}
+.weather-metrics{gap:9px}
+.weather-metrics>div{
+  background:#edf7f2;
+  border:1px solid #e2f0e8;
+  border-radius:14px;
+  padding:12px 10px;
+}
+.weather-metrics span{font-size:12px}
+.weather-metrics b{font-size:16px;margin-top:5px}
+.forecast-title{font-size:15px;margin:17px 0 10px}
+.forecast-row{gap:6px}
+.forecast-day{
+  background:#f4f9f6;
+  border:1px solid #edf3ef;
+  border-radius:12px;
+  padding:10px 4px;
+}
+.forecast-day small{font-size:11px}
+.forecast-day .ficon{font-size:23px;margin:6px 0}
+.forecast-day b{font-size:12px}
+.forecast-day span{font-size:11px;line-height:1.3}
+.weather-actions{margin-top:15px}
+.weather-actions button{min-height:50px;font-size:15px}
+.weather-note,.note{font-size:13px;line-height:1.5}
+
+/* Akses cepat: tombol besar dengan area sentuh nyaman */
+.quick-grid{gap:12px}
+.quick{
+  min-height:122px;
+  padding:16px 10px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#f1f9f5,#e4f2eb);
+  border:1px solid #dcece3;
+  gap:10px;
+}
+.quick .ico{font-size:37px;line-height:1.1;color:#07815c}
+.quick strong{font-size:15px;line-height:1.3;text-align:center}
+.category-grid{gap:11px}
+.category{
+  border-radius:16px;
+  padding:17px 14px;
+  min-height:105px;
+  font-size:15px;
+}
+.category span{font-size:28px}
+.category strong{font-size:15px;margin-top:7px}
+.category .note{font-size:12px}
+
+/* Riwayat dan form */
+.activity-row{padding:16px 0;gap:14px}
+.activity-name,.item-title{font-size:16px;font-weight:800}
+.activity-sub,.item-sub{font-size:14px;line-height:1.45}
+.date-pill{font-size:12px;padding:7px 11px}
+.item{border-radius:16px;padding:16px;margin-top:12px}
+.itemtop{font-size:13px}
+.itembuttons button{font-size:14px;padding:10px 14px}
+label{font-size:15px;margin:14px 0 7px}
+input,select,textarea{font-size:16px;min-height:50px;padding:13px 14px;border-radius:13px}
+.primary,.secondary,.danger{min-height:48px;font-size:15px}
+.primary{background:linear-gradient(110deg,#15966f,#087653)}
+.secondary{background:#e7f3ed;color:#086346}
+.text-btn{font-size:14px;padding:9px 10px;min-height:40px}
+.result{padding:16px;border-radius:15px}
+.result strong{font-size:25px}
+.dose-detail{font-size:14px;line-height:1.65}
+
+/* Navigasi bawah lebih besar */
+.bottom-nav{
+  width:min(600px,calc(100% - 24px));
+  bottom:calc(8px + env(safe-area-inset-bottom));
+  border-radius:22px;
+  padding:8px;
+  gap:5px;
+  box-shadow:0 10px 32px rgba(15,57,43,.19);
+}
+.bottom-nav button{
+  border-radius:16px;
+  min-height:64px;
+  padding:9px 5px;
+  gap:4px;
+  font-size:13px;
+}
+.bottom-nav .nav-ico{font-size:26px;line-height:1.15}
+.bottom-nav small{font-size:11px}
+footer{font-size:12px;padding:20px 8px}
+
+/* Sedikit mengatur urutan beranda: cuaca tampil lebih awal */
+#homeView{display:none}
+#homeView.active{display:flex;flex-direction:column}
+#homeView>.weather-panel{order:1}
+#homeView>.stats{order:2}
+#homeView>section:has(#quickAdd){order:3}
+#homeView>section:has(#recentList){order:4}
+#homeView>section:has(#plantDate){order:5}
+
+/* Tablet dan layar kecil */
+@media(min-width:600px){
+  main{padding:22px 20px}
+  .hero{padding-top:29px;padding-bottom:31px}
+}
+@media(max-width:390px){
+  body{font-size:15px}
+  main{padding:13px 12px}
+  .hero{padding:21px 16px 24px}
+  .brand{font-size:23px}
+  .age-number{font-size:36px}
+  .panel{padding:15px;margin:10px 0}
+  .weather-panel{padding:15px}
+  .weather-temp{font-size:43px}
+  .weather-metrics{gap:6px}
+  .weather-metrics>div{padding:10px 7px}
+  .weather-metrics b{font-size:14px}
+  .forecast-row{gap:4px}
+  .forecast-day{padding:8px 2px}
+  .forecast-day b{font-size:11px}
+  .forecast-day span{font-size:10px}
+  .quick{min-height:110px}
+  .quick strong{font-size:14px}
+  .formgrid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  button,.panel,.stat{transition:transform .16s ease,box-shadow .16s ease}
+  button:active{transform:scale(.98)}
+}
+
 </style></head><body>
 <header class="hero"><div class="brand"><span>🌱</span>Alip Cabai</div><div class="tagline">Dashboard perawatan tanaman cabai</div>
 <section class="age-card"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><span class="age-number" id="ageValue">— HST</span><span class="phase" id="phaseValue">Isi tanggal tanam</span></div><div class="plant-date" id="plantDateText">Tanggal tanam belum diatur</div></section></header>
