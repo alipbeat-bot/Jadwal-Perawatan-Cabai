@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#245a73">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
- <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=8">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=8">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=8">
 <title>Alip Cabai</title>
 <style>
@@ -21,8 +21,8 @@ main{max-width:760px;margin:auto;padding:15px 14px 36px}
 .stat{padding:13px 15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:2px}
 .panel{padding:15px;margin-top:13px}.panel h2{font-size:17px;margin:0 0 12px}
 label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}
-input,textarea{width:100%;border:1px solid #cbd8de;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);outline:none}
-input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #347c9118}
+input,textarea,select{width:100%;border:1px solid #cbd8de;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #347c9118}
 button{border:0;border-radius:10px;padding:11px 14px;font:600 14px system-ui;cursor:pointer}
 .primary{background:var(--teal);color:white;width:100%;margin-top:14px}.secondary{background:#e9f1f4;color:var(--blue)}.danger{background:#fff0ef;color:#a33129}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
@@ -34,6 +34,15 @@ button{border:0;border-radius:10px;padding:11px 14px;font:600 14px system-ui;cur
 .empty{text-align:center;color:var(--muted);padding:24px 8px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
 .hidden{display:none!important}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.nav button{background:#fff;border:1px solid var(--line);padding:13px;text-align:left;color:var(--ink);display:flex;align-items:center;gap:10px}
+.nav button.selected{border:2px solid var(--teal);background:#edf6f8}
+.navicon{font-size:22px}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.category{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--ink)}
+.category strong{display:block;margin-top:5px}
+.dose-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.dose-detail{white-space:pre-wrap;line-height:1.5;font-size:14px;margin-top:7px}
 @media(min-width:600px){main{padding-top:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}}
 </style>
 </head>
@@ -41,46 +50,93 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
 <header>
  <div class="headrow"><div class="mark">▦</div><div>CATATAN KEGIATAN</div></div>
  <h1>Alip Cabai</h1>
- <div class="sub">Catat kegiatan dan jenis bahan aktif dalam satu tempat.</div>
+ <div class="sub">Catat kegiatan dan panduan dosis dalam satu tempat.</div>
 </header>
 <main>
- <section class="stats">
-  <div class="stat"><small>Total catatan</small><strong id="total">0</strong></div>
-  <div class="stat"><small>Kegiatan hari ini</small><strong id="today">0</strong></div>
- </section>
- <section class="panel" id="formPanel">
-  <h2 id="formTitle">Tambah kegiatan</h2>
-  <form id="entryForm">
-   <div class="formgrid">
-    <div><label for="date">Tanggal</label><input id="date" type="date" required></div>
-    <div><label for="activity">Kegiatan</label><input id="activity" maxlength="160" placeholder="Contoh: Penyemprotan tanaman" required></div>
-    <div class="full"><label for="ingredient">Jenis Bahan Aktif</label><input id="ingredient" maxlength="160" placeholder="Contoh: Fungisida – mankozeb" required></div>
+ <nav class="nav" aria-label="Menu utama">
+  <button type="button" id="navActivities" class="selected"><span class="navicon">📅</span><span><strong>Jadwal Kegiatan</strong><br><small>Catatan perawatan</small></span></button>
+  <button type="button" id="navDoses"><span class="navicon">🧪</span><span><strong>Dosis Obat</strong><br><small>Daftar dan kalkulator</small></span></button>
+ </nav>
+
+ <section id="activitiesView">
+  <section class="stats">
+   <div class="stat"><small>Total catatan</small><strong id="total">0</strong></div>
+   <div class="stat"><small>Kegiatan hari ini</small><strong id="today">0</strong></div>
+  </section>
+  <section class="panel" id="formPanel">
+   <h2 id="formTitle">Tambah kegiatan</h2>
+   <form id="entryForm">
+    <div class="formgrid">
+     <div><label for="date">Tanggal</label><input id="date" type="date" required></div>
+     <div><label for="activity">Kegiatan</label><input id="activity" maxlength="160" placeholder="Contoh: Penyemprotan tanaman" required></div>
+     <div class="full"><label for="ingredient">Jenis Bahan Aktif</label><input id="ingredient" maxlength="160" placeholder="Contoh: Fungisida – mankozeb" required></div>
+    </div>
+    <button class="primary" type="submit" id="saveBtn">Simpan kegiatan</button>
+    <div class="actions hidden" id="cancelWrap"><button class="secondary" type="button" id="cancelEdit">Batal edit</button></div>
+   </form>
+  </section>
+  <section class="panel">
+   <h2>Daftar kegiatan</h2>
+   <div class="toolbar"><input id="search" type="search" placeholder="Cari kegiatan atau bahan aktif…"><button class="secondary" id="exportBtn" type="button">Ekspor Excel</button></div>
+   <div id="list"></div>
+   <div class="actions">
+    <button class="secondary" id="backupBtn" type="button">Cadangkan data</button>
+    <button class="secondary" id="restoreBtn" type="button">Pulihkan data</button>
+    <input class="hidden" id="restoreFile" type="file" accept="application/json">
    </div>
-   <button class="primary" type="submit" id="saveBtn">Simpan kegiatan</button>
-   <div class="actions hidden" id="cancelWrap"><button class="secondary" type="button" id="cancelEdit">Batal edit</button></div>
-  </form>
+  </section>
  </section>
- <section class="panel">
-  <h2>Daftar kegiatan</h2>
-  <div class="toolbar"><input id="search" type="search" placeholder="Cari kegiatan atau bahan aktif…"><button class="secondary" id="exportBtn" type="button">Ekspor Excel</button></div>
-  <div id="list"></div>
-  <div class="actions">
-   <button class="secondary" id="backupBtn" type="button">Cadangkan data</button>
-   <button class="secondary" id="restoreBtn" type="button">Pulihkan data</button>
-   <input class="hidden" id="restoreFile" type="file" accept="application/json">
-  </div>
+
+ <section id="dosesView" class="hidden">
+  <section class="panel">
+   <h2>Jenis obat dan nutrisi</h2>
+   <p class="dose-note">Pilih kelompok untuk melihat daftar. Dosis setiap produk harus diisi sesuai label kemasan yang terdaftar.</p>
+   <div class="category-grid" id="categoryGrid"></div>
+  </section>
+  <section class="panel hidden" id="doseListPanel">
+   <div class="itemtop"><h2 id="categoryTitle">Daftar produk</h2><button class="secondary" id="backCategories" type="button">Kembali</button></div>
+   <div class="toolbar"><input id="doseSearch" type="search" placeholder="Cari nama obat atau bahan aktif…"></div>
+   <div id="doseList"></div>
+   <button class="primary" id="addDoseBtn" type="button">+ Tambah obat sendiri</button>
+  </section>
+  <section class="panel hidden" id="doseFormPanel">
+   <h2 id="doseFormTitle">Tambah obat</h2>
+   <form id="doseForm">
+    <label for="doseName">Nama dagang obat</label><input id="doseName" maxlength="120" required placeholder="Contoh: nama produk">
+    <label for="doseCategory">Jenis obat</label><select id="doseCategory" required></select>
+    <label for="doseActive">Bahan aktif</label><input id="doseActive" maxlength="160" placeholder="Isi sesuai label kemasan">
+    <label for="doseRate">Dosis sesuai label</label><input id="doseRate" maxlength="120" placeholder="Contoh: 1 ml/liter atau sesuai label">
+    <label for="doseTarget">Sasaran hama/penyakit</label><input id="doseTarget" maxlength="180" placeholder="Isi sesuai label produk">
+    <label for="doseNotes">Catatan penggunaan</label><textarea id="doseNotes" rows="3" maxlength="1000" placeholder="Interval, peringatan, atau catatan label"></textarea>
+    <button class="primary" type="submit">Simpan obat</button>
+    <div class="actions"><button class="secondary" id="cancelDoseForm" type="button">Batal</button></div>
+   </form>
+  </section>
+  <section class="panel">
+   <h2>Kalkulator takaran</h2>
+   <p class="dose-note">Masukkan angka dosis per liter dari label produk. Kalkulator hanya mengalikan takaran; jangan gunakan jika label menyatakan dosis berbeda atau memiliki batas khusus.</p>
+   <label for="calcDose">Dosis per liter (ml)</label><input id="calcDose" type="number" min="0" step="any" placeholder="Contoh: 1">
+   <label for="calcTank">Volume air (liter)</label><input id="calcTank" type="number" min="0" step="any" value="16">
+   <div class="item"><small>Perkiraan jumlah produk</small><div class="activity" id="calcResult">—</div><div class="dose-note">Hasil dalam ml. Untuk produk berbentuk gram, gunakan kalkulator terpisah sesuai satuan label.</div></div>
+  </section>
+  <section class="panel">
+   <h2>Cadangan daftar obat</h2>
+   <div class="actions"><button class="secondary" id="doseBackup" type="button">Ekspor daftar obat</button><button class="secondary" id="doseRestoreBtn" type="button">Impor daftar obat</button><input class="hidden" id="doseRestoreFile" type="file" accept="application/json"></div>
+  </section>
  </section>
- <footer>Data disimpan di penyimpanan browser HP ini. Ekspor cadangan secara berkala agar data aman.</footer>
+ <footer>Data disimpan di penyimpanan browser HP ini. Cadangkan data secara berkala agar tetap aman.</footer>
 </main>
 <script>
 (()=>{
- const KEY='jadwal_kegiatan_v1';
- let records=[], editId=null;
+ const KEY='jadwal_kegiatan_v1', DOSE_KEY='alip_cabai_doses_v1';
+ let records=[], doses=[], editId=null, editDoseId=null, currentCategory='';
+ const CATEGORIES=['Insektisida','Fungisida','Akarisida','Bakterisida','Perekat & Perata','Nutrisi Tanaman'];
  const $=id=>document.getElementById(id);
  const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}}
+ function load(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch{records=[]}try{doses=JSON.parse(localStorage.getItem(DOSE_KEY)||'[]');if(!Array.isArray(doses))doses=[]}catch{doses=[]}}
  function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+ function persistDoses(){localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList()}
  function sorted(){return [...records].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)}
  function render(){
   $('total').textContent=records.length;
@@ -110,25 +166,71 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px}
  });
  $('cancelEdit').onclick=resetForm;
  $('search').addEventListener('input',render);
- // Excel-compatible .xls file (HTML table format, opens in Excel and spreadsheet apps).
  $('exportBtn').onclick=()=>{
   if(!records.length){alert('Belum ada data untuk diekspor.');return}
-  const data=sorted();
-  const cell=v=>`<td>${esc(v)}</td>`;
-  const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table>
-
-</body></html>`;
-  const blob=new Blob(['\ufeff',table],{type:'application/vnd.ms-excel;charset=utf-8'});
-  download(blob,'Jadwal_Kegiatan_'+todayISO()+'.xls');
+  const data=sorted(),cell=v=>`<td>${esc(v)}</td>`;
+  const table=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif</th></tr>${data.map((x,i)=>`<tr>${cell(i+1)}${cell(formatDate(x.date))}${cell(x.activity)}${cell(x.ingredient)}</tr>`).join('')}</table></body></html>`;
+  download(new Blob(['\ufeff',table],{type:'application/vnd.ms-excel;charset=utf-8'}),'Jadwal_Kegiatan_'+todayISO()+'.xls');
  };
  function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
- $('backupBtn').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});download(blob,'Cadangan_Jadwal_Kegiatan_'+todayISO()+'.json')};
+ $('backupBtn').onclick=()=>download(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),'Cadangan_Jadwal_Kegiatan_'+todayISO()+'.json');
  $('restoreBtn').onclick=()=>$('restoreFile').click();
  $('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed)||!parsed.every(x=>x.date&&x.activity&&x.ingredient))throw Error();if(confirm('Pulihkan cadangan? Data yang ada akan diganti.')){records=parsed;persist();alert('Data berhasil dipulihkan.')}}catch{alert('File cadangan tidak valid.')}e.target.value=''};
- load();$('date').value=todayISO();render();
+
+ // Navigasi menu
+ function showView(which){
+  const dosesView=which==='doses';
+  $('activitiesView').classList.toggle('hidden',dosesView);
+  $('dosesView').classList.toggle('hidden',!dosesView);
+  $('navActivities').classList.toggle('selected',!dosesView);
+  $('navDoses').classList.toggle('selected',dosesView);
+ }
+ $('navActivities').onclick=()=>showView('activities');
+ $('navDoses').onclick=()=>showView('doses');
+
+ // Menu dosis: daftar kategori dan produk buatan pengguna.
+ $('doseCategory').innerHTML=CATEGORIES.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ $('categoryGrid').innerHTML=CATEGORIES.map((c,i)=>`<button type="button" class="category" data-category="${esc(c)}"><span>${['🐛','🍃','🔬','🦠','💧','🌱'][i]}</span><strong>${esc(c)}</strong><small class="dose-note">Lihat daftar produk</small></button>`).join('');
+ function openCategory(c){currentCategory=c;$('categoryTitle').textContent=c;$('doseListPanel').classList.remove('hidden');$('doseFormPanel').classList.add('hidden');renderDoseList();$('doseListPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('categoryGrid').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)openCategory(b.dataset.category)});
+ $('backCategories').onclick=()=>{$('doseListPanel').classList.add('hidden');$('doseFormPanel').classList.add('hidden')};
+ function renderDoseList(){
+  if(!currentCategory)return;
+  const q=$('doseSearch').value.trim().toLowerCase();
+  const rows=doses.filter(x=>x.category===currentCategory&&(x.name+' '+x.active+' '+x.target).toLowerCase().includes(q));
+  $('doseList').innerHTML=rows.length?rows.map(x=>`<article class="item">
+   <div class="activity">${esc(x.name)}</div>
+   <div class="active">Bahan aktif: ${esc(x.active||'Belum diisi')}</div>
+   <div class="dose-detail"><strong>Dosis:</strong> ${esc(x.rate||'Belum diisi — periksa label kemasan')}<br><strong>Sasaran:</strong> ${esc(x.target||'Belum diisi')}<br><strong>Catatan:</strong> ${esc(x.notes||'-')}</div>
+   <div class="itembuttons"><button class="secondary" data-dose-edit="${esc(x.id)}">Edit</button><button class="danger" data-dose-delete="${esc(x.id)}">Hapus</button></div>
+  </article>`).join(''):'<div class="empty">Belum ada produk dalam kelompok ini. Tekan “Tambah obat sendiri”.</div>';
+ }
+ $('doseSearch').addEventListener('input',renderDoseList);
+ function resetDoseForm(){$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory||CATEGORIES[0];$('doseFormPanel').classList.add('hidden')}
+ $('addDoseBtn').onclick=()=>{$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory;$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})};
+ $('cancelDoseForm').onclick=resetDoseForm;
+ $('doseForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data={name:$('doseName').value.trim(),category:$('doseCategory').value,active:$('doseActive').value.trim(),rate:$('doseRate').value.trim(),target:$('doseTarget').value.trim(),notes:$('doseNotes').value.trim()};
+  if(!data.name)return;
+  if(editDoseId){const i=doses.findIndex(x=>x.id===editDoseId);if(i>=0)doses[i]={...doses[i],...data}}
+  else doses.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),...data});
+  currentCategory=data.category;persistDoses();$('categoryTitle').textContent=currentCategory;resetDoseForm();renderDoseList();
+ });
+ $('doseList').addEventListener('click',e=>{
+  const edit=e.target.closest('[data-dose-edit]'),del=e.target.closest('[data-dose-delete]');
+  if(edit){const x=doses.find(r=>r.id===edit.dataset.doseEdit);if(!x)return;editDoseId=x.id;$('doseName').value=x.name;$('doseCategory').value=x.category;$('doseActive').value=x.active||'';$('doseRate').value=x.rate||'';$('doseTarget').value=x.target||'';$('doseNotes').value=x.notes||'';$('doseFormTitle').textContent='Edit obat';$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})}
+  if(del){const x=doses.find(r=>r.id===del.dataset.doseDelete);if(x&&confirm('Hapus '+x.name+' dari daftar?')){doses=doses.filter(r=>r.id!==x.id);persistDoses()}}
+ });
+ function updateCalc(){const d=Number($('calcDose').value),v=Number($('calcTank').value);$('calcResult').textContent=($('calcDose').value!==''&&$('calcTank').value!==''&&d>=0&&v>=0)?(d*v).toLocaleString('id-ID',{maximumFractionDigits:3})+' ml':'—'}
+ $('calcDose').addEventListener('input',updateCalc);$('calcTank').addEventListener('input',updateCalc);
+ $('doseBackup').onclick=()=>{if(!doses.length){alert('Belum ada daftar obat untuk diekspor.');return}download(new Blob([JSON.stringify(doses,null,2)],{type:'application/json'}),'Cadangan_Dosis_Obat_'+todayISO()+'.json')};
+ $('doseRestoreBtn').onclick=()=>$('doseRestoreFile').click();
+ $('doseRestoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed)||!parsed.every(x=>x.name&&x.category&&CATEGORIES.includes(x.category)))throw Error();if(confirm('Impor daftar obat? Daftar yang ada akan diganti.')){doses=parsed;localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList();alert('Daftar obat berhasil diimpor.')}}catch{alert('File daftar obat tidak valid.')}e.target.value=''};
+
+ load();$('date').value=todayISO();render();updateCalc();
 })();
 </script>
-
 <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
 </body>
 </html>
