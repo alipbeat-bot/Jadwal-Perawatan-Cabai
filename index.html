@@ -4,29 +4,66 @@
 <meta name="theme-color" content="#174b5d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Alip Cabai</title>
 <style>
-:root{--navy:#123e50;--blue:#205d72;--teal:#39899a;--bg:#eef7f6;--ink:#203840;--muted:#71838a;--line:#e3eceb;--soft:#e8f4f2;--danger:#a83d3d;--shadow:0 8px 24px #19454e0c}
+:root{--navy:#123e50;--blue:#205d72;--teal:#39899a;--bg:#edf4f2;--ink:#203840;--muted:#71838a;--line:#e3eceb;--soft:#e8f4f2;--danger:#a83d3d;--shadow:0 5px 16px #19454e0d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:105px}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
 .hero{background:linear-gradient(135deg,var(--navy),var(--blue) 62%,#277a78);color:white;padding:22px 20px 26px;border-radius:0 0 26px 26px}
 .brand{font-size:23px;font-weight:800}.brand span{font-size:28px;margin-right:8px}.tagline{color:#d4e6e9;font-size:13px;margin:7px 0 18px}
-.age-card{background:#ffffff29;border:1px solid #ffffff30;border-radius:20px;padding:17px 18px}.age-label{font-size:13px;color:#e0eff0}.age-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0}.age-number{font-size:38px;font-weight:850}.phase{padding:6px 10px;border-radius:30px;background:#d9f4e7;color:#16764d;font-size:12px;font-weight:750}.plant-date{font-size:13px;color:#e0eff0}
+.age-card{background:#ffffff29;border:1px solid #ffffff30;border-radius:18px;padding:14px 16px}.age-label{font-size:13px;color:#e0eff0}.age-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0}.age-number{font-size:38px;font-weight:850}.phase{padding:6px 10px;border-radius:30px;background:#d9f4e7;color:#16764d;font-size:12px;font-weight:750}.plant-date{font-size:13px;color:#e0eff0}
 main{max-width:760px;margin:auto;padding:16px 14px}.view{display:none}.view.active{display:block}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stat,.panel{background:#fff;border-radius:19px;padding:17px;box-shadow:var(--shadow)}.stat{min-height:126px}.stat-icon{font-size:23px;color:var(--teal)}.stat strong{display:block;font-size:29px;margin:5px 0 2px}.stat small,.note{color:var(--muted)}
-.panel{margin:13px 0}.panel h2{font-size:17px;margin:0 0 13px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}.stat,.panel{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat{min-height:98px}.stat-icon{font-size:23px;color:var(--teal)}.stat strong{display:block;font-size:29px;margin:5px 0 2px}.stat small,.note{color:var(--muted)}
+.panel{margin:9px 0}.panel h2{font-size:16px;margin:0 0 10px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}input,select,textarea{width:100%;border:1px solid #d5e1e2;border-radius:11px;padding:12px;background:white;color:var(--ink);outline:none;min-height:44px}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #39899a18}
 .primary{background:linear-gradient(110deg,var(--teal),var(--blue));color:white;width:100%;margin-top:14px}.secondary{background:var(--soft);color:var(--blue)}.danger{background:#fff0ef;color:var(--danger)}.text-btn{background:transparent;color:var(--blue);padding:7px;font-size:12px}
-.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick{background:#eaf5f4;color:var(--ink);border-radius:16px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.quick .ico{font-size:27px;color:var(--teal)}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick{background:#eaf5f4;color:var(--ink);border-radius:14px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.quick .ico{font-size:27px;color:var(--teal)}
 .activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0;padding-bottom:0}.activity-name,.item-title{font-weight:750}.activity-sub,.item-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.date-pill{white-space:nowrap;border-radius:30px;background:#e1f5e9;color:#18804e;font-size:12px;font-weight:750;padding:6px 10px}.date-pill.old{background:#f0f1f1;color:#66777b}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.actions,.itembuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.itembuttons button{font-size:12px;padding:8px 11px}.toolbar{display:flex;gap:8px;align-items:center}.toolbar input{flex:1;min-width:0}.item{border:1px solid var(--line);border-radius:15px;padding:13px;margin-top:10px}.itemtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:25px 8px}.note{font-size:12px;line-height:1.5;margin:8px 0}.hidden{display:none!important}
 .category-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.category{background:#f5faf9;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink)}.category span{font-size:22px}.category strong{display:block;margin-top:5px}.dose-detail{white-space:pre-wrap;line-height:1.5;font-size:13px;margin-top:7px}.result{background:#edf6f5;border-radius:13px;padding:13px;margin-top:12px}.result strong{font-size:21px;display:block;margin-top:3px}
 .bottom-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(9px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fffffff2;border:1px solid #e5eeee;border-radius:20px;padding:7px;box-shadow:0 8px 30px #163b4529;backdrop-filter:blur(12px)}.bottom-nav button{background:transparent;color:#73848a;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:11px}.bottom-nav .nav-ico{font-size:21px;line-height:1.1}.bottom-nav small{font-size:10px;font-weight:500}.bottom-nav button.selected{background:#e7f4f2;color:var(--blue)}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 8px}
 @media(min-width:600px){main{padding-top:22px}.hero{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}@media(max-width:390px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.age-number{font-size:34px}}
+
+.weather-place{font-size:12px;color:var(--muted);margin-top:-5px}
+.weather-main{display:flex;align-items:center;justify-content:space-between;padding:5px 4px 12px}
+.weather-temp{font-size:42px;font-weight:850;line-height:1.1;color:var(--navy)}
+.weather-desc{font-size:13px;color:var(--muted);margin-top:4px}
+.weather-symbol{font-size:48px}
+.weather-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.weather-metrics>div{background:#f0f7f6;border-radius:12px;padding:9px 7px;min-width:0}
+.weather-metrics span{display:block;font-size:11px;color:var(--muted)}
+.weather-metrics b{display:block;font-size:15px;margin-top:3px}
+.forecast-title{font-size:13px;font-weight:750;margin:14px 0 8px}
+.forecast-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.forecast-day{background:#f6faf9;border-radius:11px;text-align:center;padding:8px 3px;min-width:0}
+.forecast-day small{display:block;font-size:10px;color:var(--muted)}
+.forecast-day .ficon{font-size:20px;margin:4px 0}
+.forecast-day b{display:block;font-size:12px}
+.forecast-day span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.forecast-empty{grid-column:1/-1;color:var(--muted);font-size:12px;padding:8px 0}
+.weather-actions{margin-top:12px}
+.weather-actions button{width:100%}
 </style></head><body>
 <header class="hero"><div class="brand"><span>🌱</span>Alip Cabai</div><div class="tagline">Dashboard perawatan tanaman cabai</div>
 <section class="age-card"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><span class="age-number" id="ageValue">— HST</span><span class="phase" id="phaseValue">Isi tanggal tanam</span></div><div class="plant-date" id="plantDateText">Tanggal tanam belum diatur</div></section></header>
 <main>
 <section class="view active" id="homeView">
 <div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="total">0</strong><small>Total kegiatan</small></div><div class="stat"><div class="stat-icon">▣</div><strong id="today">0</strong><small>Kegiatan hari ini</small></div></div>
+
+<section class="panel weather-panel">
+ <div class="panel-head"><h2>🌦️ Perkiraan cuaca kebun</h2><button class="text-btn" id="weatherRefresh">Perbarui</button></div>
+ <div class="weather-place" id="weatherPlace">Lokasi kebun belum diatur</div>
+ <div class="weather-main">
+  <div><div class="weather-temp" id="weatherTemp">—°</div><div class="weather-desc" id="weatherDesc">Tekan tombol lokasi untuk melihat cuaca</div></div>
+  <div class="weather-symbol" id="weatherSymbol">🌤️</div>
+ </div>
+ <div class="weather-metrics">
+  <div><span>🌧️ Hujan</span><b id="weatherRain">—</b></div>
+  <div><span>💧 Lembap</span><b id="weatherHumidity">—</b></div>
+  <div><span>💨 Angin</span><b id="weatherWind">—</b></div>
+ </div>
+ <div class="forecast-title">Prakiraan 5 hari</div><div class="forecast-row" id="forecastDays"><div class="forecast-empty">Data cuaca akan tampil di sini.</div></div>
+ <div class="weather-actions"><button class="secondary" id="weatherLocate">📍 Gunakan lokasi kebun</button></div>
+ <div class="note" id="weatherNote">Cuaca memerlukan koneksi internet dan izin lokasi. Prakiraan bukan pengganti pengamatan langsung di lahan.</div>
+</section>
 <section class="panel"><h2>Menu cepat</h2><div class="quick-grid"><button class="quick" id="quickAdd"><span class="ico">⊕</span><strong>Tambah kegiatan</strong></button><button class="quick" id="quickDose"><span class="ico">⚗</span><strong>Dosis obat</strong></button></div></section>
 <section class="panel"><div class="panel-head"><h2>Riwayat terbaru</h2><button class="text-btn" id="seeAll">Lihat semua</button></div><div id="recentList"></div></section>
 <section class="panel"><h2>Usia tanaman</h2><label for="plantDate">Tanggal tanam</label><input id="plantDate" type="date"><p class="note">Usia tanaman dihitung otomatis berdasarkan tanggal tanam.</p><button class="secondary" id="savePlantDate">Simpan tanggal tanam</button></section>
@@ -90,6 +127,71 @@ $('doseList').onclick=e=>{let ed=e.target.closest('[data-dose-edit]'),dl=e.targe
 function updateCalc(){let d=$('calcDose').value,v=$('calcTank').value;$('calcResult').textContent=d!==''&&v!==''&&+d>=0&&+v>=0?(+d*+v).toLocaleString('id-ID',{maximumFractionDigits:3})+' ml':'—'}$('calcDose').oninput=updateCalc;$('calcTank').oninput=updateCalc;
 $('doseBackup').onclick=()=>{if(!doses.length)return alert('Belum ada daftar obat untuk diekspor.');download(new Blob([JSON.stringify(doses,null,2)],{type:'application/json'}),'Cadangan_Dosis_Obat_'+todayISO()+'.json')};
 $('doseRestoreBtn').onclick=()=>$('doseRestoreFile').click();$('doseRestoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a)||!a.every(x=>x.name&&x.category&&CATEGORIES.includes(x.category)))throw 0;if(confirm('Impor daftar obat? Daftar yang ada akan diganti.')){doses=a;localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList();alert('Daftar obat berhasil diimpor.')}}catch{alert('File daftar obat tidak valid.')}e.target.value=''};
+
+// Cuaca online Open-Meteo: tidak memerlukan API key.
+const WEATHER_COORD_KEY='alip_cabai_weather_coords_v1';
+const wxCode=code=>{
+ if(code===0)return ['Cerah','☀️'];
+ if([1,2].includes(code))return ['Cerah berawan','🌤️'];
+ if(code===3)return ['Berawan','☁️'];
+ if([45,48].includes(code))return ['Berkabut','🌫️'];
+ if([51,53,55,56,57].includes(code))return ['Gerimis','🌦️'];
+ if([61,63,65,66,67,80,81,82].includes(code))return ['Hujan','🌧️'];
+ if([71,73,75,77,85,86].includes(code))return ['Salju','❄️'];
+ if([95,96,99].includes(code))return ['Hujan petir','⛈️'];
+ return ['Kondisi berubah','🌥️'];
+};
+const dayLabel=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short'});
+async function loadWeather(lat,lon,label){
+ $('weatherPlace').textContent=label||'Lokasi kebun';
+ $('weatherDesc').textContent='Mengambil data cuaca…';
+ $('weatherNote').textContent='Memuat prakiraan dari layanan cuaca online.';
+ try{
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`;
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Layanan cuaca tidak merespons.');
+  const data=await response.json(),c=data.current,d=data.daily;
+  const [desc,icon]=wxCode(c.weather_code);
+  $('weatherTemp').textContent=Math.round(c.temperature_2m)+'°C';
+  $('weatherDesc').textContent=desc+' · Terasa '+Math.round(c.apparent_temperature)+'°C';
+  $('weatherSymbol').textContent=icon;
+  $('weatherRain').textContent=Math.round(c.precipitation||0)+' mm';
+  $('weatherHumidity').textContent=Math.round(c.relative_humidity_2m)+'%';
+  $('weatherWind').textContent=Math.round(c.wind_speed_10m)+' km/jam';
+  $('forecastDays').innerHTML=d.time.map((date,i)=>{
+   const [label,ico]=wxCode(d.weather_code[i]);
+   return `<div class="forecast-day"><small>${i===0?'Hari ini':dayLabel(date)}</small><div class="ficon">${ico}</div><b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</b><span>Hujan ${d.precipitation_probability_max[i]??0}%</span></div>`;
+  }).join('');
+  $('weatherNote').textContent='Sumber: Open-Meteo. Perkiraan dapat berubah; cek kondisi aktual di kebun sebelum penyiraman atau penyemprotan.';
+ }catch(err){
+  $('weatherDesc').textContent='Cuaca belum dapat dimuat';
+  $('weatherNote').textContent='Periksa koneksi internet, lalu tekan Perbarui. '+(err.message||'');
+ }
+}
+function requestWeatherLocation(){
+ if(!navigator.geolocation){alert('Browser ini tidak mendukung lokasi.');return}
+ $('weatherDesc').textContent='Meminta izin lokasi…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const {latitude,longitude}=pos.coords;
+  const saved={lat:latitude,lon:longitude,label:'Lokasi kebun dari GPS'};
+  localStorage.setItem(WEATHER_COORD_KEY,JSON.stringify(saved));
+  loadWeather(latitude,longitude,saved.label);
+ },err=>{
+  const msg=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs Alip Cabai.':err.code===2?'Lokasi tidak tersedia. Coba lagi di area terbuka.':'Permintaan lokasi terlalu lama. Coba lagi.';
+  $('weatherDesc').textContent=msg;
+  $('weatherNote').textContent='Anda dapat mencoba kembali tombol Gunakan lokasi kebun.';
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:600000});
+}
+$('weatherLocate').onclick=requestWeatherLocation;
+$('weatherRefresh').onclick=()=>{
+ try{const saved=JSON.parse(localStorage.getItem(WEATHER_COORD_KEY)||'null');if(saved&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon))loadWeather(saved.lat,saved.lon,saved.label);else requestWeatherLocation()}
+ catch{requestWeatherLocation()}
+};
+try{
+ const savedWeather=JSON.parse(localStorage.getItem(WEATHER_COORD_KEY)||'null');
+ if(savedWeather&&Number.isFinite(savedWeather.lat)&&Number.isFinite(savedWeather.lon))loadWeather(savedWeather.lat,savedWeather.lon,savedWeather.label);
+}catch{}
+
 records=readArray(KEY);doses=readArray(DOSE_KEY);let saved=localStorage.getItem(PLANT_KEY);if(saved)$('plantDate').value=saved;updateAge();$('date').value=todayISO();renderAll();updateCalc();
 })();
 </script>
