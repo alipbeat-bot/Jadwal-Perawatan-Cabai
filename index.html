@@ -52,7 +52,7 @@ label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}input,selec
   --soft:#e6f3ed;
   --danger:#a83d3d;
   --shadow:0 8px 24px rgba(12,68,48,.075);
-}
+  }
 
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -250,7 +250,50 @@ footer{font-size:12px;padding:20px 8px}
   button:active{transform:scale(.98)}
 }
 
-</style></head><body>
+
+/* Penyempurnaan tata letak Alip Cabai */
+main{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:16px 12px;
+}
+#homeView.active{display:flex;flex-direction:column}
+#homeView>.weather-panel{order:1}
+#homeView>.stats{order:2}
+#homeView>section:has(#quickAdd){order:3}
+.panel{width:100%}
+.plant-summary{
+  background:linear-gradient(145deg,#edf8f2,#e3f2e9);
+  border:1px solid #dcece3;
+  border-radius:16px;
+  padding:16px;
+  margin:8px 0 16px;
+}
+.plant-summary-label{font-size:13px;color:var(--muted);font-weight:650}
+.plant-summary-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.plant-summary-line strong{font-size:34px;line-height:1.15;color:#07583f}
+.bottom-nav{
+  width:calc(100% - 16px);
+  max-width:760px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:3px;
+  padding:6px;
+}
+.bottom-nav button{min-width:0;padding:8px 2px;font-size:12px}
+.bottom-nav small{font-size:10px}
+@media(min-width:600px){
+  main{padding:20px 16px}
+  .bottom-nav{width:min(760px,calc(100% - 24px))}
+}
+@media(max-width:390px){
+  main{padding:12px 9px}
+  .panel{padding:15px}
+  .bottom-nav button{font-size:11px}
+  .bottom-nav .nav-ico{font-size:23px}
+  .bottom-nav small{font-size:9px}
+}
+\n</style></head><body>
 <header class="hero"><div class="brand"><span>🌱</span>Alip Cabai</div><div class="tagline">Dashboard perawatan tanaman cabai</div>
 <section class="age-card"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><span class="age-number" id="ageValue">— HST</span><span class="phase" id="phaseValue">Isi tanggal tanam</span></div><div class="plant-date" id="plantDateText">Tanggal tanam belum diatur</div></section></header>
 <main>
@@ -274,10 +317,24 @@ footer{font-size:12px;padding:20px 8px}
  <div class="note" id="weatherNote">Cuaca memerlukan koneksi internet dan izin lokasi. Prakiraan bukan pengganti pengamatan langsung di lahan.</div>
 </section>
 <section class="panel"><div class="panel-head"><h2>Akses cepat</h2><span class="note">Kelola kebun</span></div><div class="quick-grid"><button class="quick" id="quickAdd"><span class="ico">＋</span><strong>Tambah kegiatan</strong></button><button class="quick" id="quickHistory"><span class="ico">📋</span><strong>Riwayat kegiatan</strong></button><button class="quick" id="quickDose"><span class="ico">🧪</span><strong>Daftar dosis</strong></button><button class="quick" id="quickCalc"><span class="ico">🧮</span><strong>Kalkulator dosis</strong></button></div></section>
-<section class="panel"><div class="panel-head"><h2>Riwayat terbaru</h2><button class="text-btn" id="seeAll">Lihat semua</button></div><div id="recentList"></div></section>
-<section class="panel"><h2>Usia tanaman</h2><label for="plantDate">Tanggal tanam</label><input id="plantDate" type="date"><p class="note">Usia tanaman dihitung otomatis berdasarkan tanggal tanam.</p><button class="secondary" id="savePlantDate">Simpan tanggal tanam</button></section>
+
+
 </section>
-<section class="view" id="historyView">
+<section class="view" id="plantView">
+<section class="panel plant-detail-panel">
+ <h2>Data Tanam</h2>
+ <div class="plant-summary">
+  <div class="plant-summary-label">Usia tanaman saat ini</div>
+  <div class="plant-summary-line"><strong id="plantAgeDetail">— HST</strong><span class="phase" id="plantPhaseDetail">Isi tanggal tanam</span></div>
+  <div class="note" id="plantDateDetail">Tanggal tanam belum diatur.</div>
+ </div>
+ <label for="plantDate">Tanggal tanam</label>
+ <input id="plantDate" type="date">
+ <p class="note">Usia tanaman dihitung otomatis berdasarkan tanggal tanam yang kamu simpan.</p>
+ <button class="secondary" id="savePlantDate">Simpan tanggal tanam</button>
+</section>
+</section>
+<section class="view" id="historyView">\n<section class="panel"><div class="panel-head"><h2>Riwayat terbaru</h2><span class="note">3 kegiatan terakhir</span></div><div id="recentList"></div></section>
 <section class="panel"><div class="panel-head"><h2>Daftar kegiatan</h2><button class="secondary" id="newActivity">+ Tambah</button></div><div class="toolbar"><input id="search" type="search" placeholder="Cari kegiatan atau bahan aktif…"><button class="secondary" id="exportBtn">Ekspor Excel</button></div><div id="list"></div><div class="actions"><button class="secondary" id="backupBtn">Cadangkan data</button><button class="secondary" id="restoreBtn">Pulihkan data</button><input class="hidden" id="restoreFile" type="file" accept="application/json"></div></section>
 <section class="panel hidden" id="formPanel"><h2 id="formTitle">Tambah kegiatan</h2><form id="entryForm"><div class="formgrid"><div><label for="date">Tanggal</label><input id="date" type="date" required></div><div><label for="activity">Kegiatan</label><input id="activity" maxlength="160" placeholder="Contoh: Penyemprotan tanaman" required></div><div class="full"><label for="ingredient">Jenis bahan aktif / produk</label><input id="ingredient" maxlength="160" placeholder="Contoh: Fungisida – mankozeb" required></div></div><button class="primary" id="saveBtn" type="submit">Simpan kegiatan</button><div class="actions hidden" id="cancelWrap"><button class="secondary" id="cancelEdit" type="button">Batal edit</button></div></form></section>
 </section>
@@ -288,7 +345,12 @@ footer{font-size:12px;padding:20px 8px}
 <section class="panel"><h2>Kalkulator takaran</h2><p class="note">Masukkan dosis per liter dari label produk. Kalkulator hanya mengalikan takaran; perhatikan batas dan petunjuk label.</p><label for="calcDose">Dosis per liter (ml)</label><input id="calcDose" type="number" min="0" step="any" placeholder="Contoh: 1"><label for="calcTank">Volume air (liter)</label><input id="calcTank" type="number" min="0" step="any" value="16"><div class="result"><small>Perkiraan jumlah produk</small><strong id="calcResult">—</strong><small>Hasil dalam ml. Untuk produk berbentuk gram, ikuti satuan label.</small></div></section>
 <section class="panel"><h2>Cadangan daftar obat</h2><div class="actions"><button class="secondary" id="doseBackup">Ekspor daftar obat</button><button class="secondary" id="doseRestoreBtn">Impor daftar obat</button><input class="hidden" id="doseRestoreFile" type="file" accept="application/json"></div></section>
 </section><footer>Data disimpan di browser HP ini. Cadangkan data secara berkala agar tetap aman.</footer></main>
-<nav class="bottom-nav"><button class="selected" data-view="homeView"><span class="nav-ico">⌂</span><strong>Beranda</strong><small>Ringkasan</small></button><button data-view="historyView"><span class="nav-ico">▣</span><strong>Kegiatan</strong><small>Riwayat</small></button><button data-view="doseView"><span class="nav-ico">⚗</span><strong>Dosis</strong><small>Kalkulator</small></button></nav>
+<nav class="bottom-nav">
+<button class="selected" data-view="homeView"><span class="nav-ico">⌂</span><strong>Beranda</strong><small>Ringkasan</small></button>
+<button data-view="plantView"><span class="nav-ico">🌱</span><strong>Data Tanam</strong><small>Usia tanaman</small></button>
+<button data-view="historyView"><span class="nav-ico">▣</span><strong>Riwayat</strong><small>Kegiatan</small></button>
+<button data-view="doseView"><span class="nav-ico">⚗</span><strong>Dosis</strong><small>Kalkulator</small></button>
+</nav>
 <script>
 (()=>{
 'use strict';
@@ -300,7 +362,7 @@ let records=[],doses=[],editId=null,editDoseId=null,currentCategory='';
 function readArray(k){try{let x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
 function dateFmt(s,short=false){if(!s)return '';let [y,m,d]=s.split('-');return short?`${d} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+m-1]}`:`${d}/${m}/${y}`}
 function sorted(){return [...records].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0))}
-function updateAge(){let v=$('plantDate').value;if(!v){$('ageValue').textContent='— HST';$('phaseValue').textContent='Isi tanggal tanam';$('plantDateText').textContent='Tanggal tanam belum diatur';return}let days=Math.floor((new Date(todayISO())-new Date(v+'T00:00:00'))/86400000)+1;if(days<1){$('ageValue').textContent='— HST';$('phaseValue').textContent='Periksa tanggal';$('plantDateText').textContent='Tanggal tanam: '+dateFmt(v);return}$('ageValue').textContent=days+' HST';$('phaseValue').textContent=days<=30?'Fase vegetatif':days<=60?'Vegetatif akhir':days<=90?'Awal generatif':'Fase generatif';$('plantDateText').textContent='Tanggal tanam: '+dateFmt(v)}
+function updateAge(){let v=$('plantDate').value;if(!v){$('ageValue').textContent='— HST';$('phaseValue').textContent='Isi tanggal tanam';$('plantDateText').textContent='Tanggal tanam belum diatur';if($('plantAgeDetail')){$('plantAgeDetail').textContent='— HST';$('plantPhaseDetail').textContent='Isi tanggal tanam';$('plantDateDetail').textContent='Tanggal tanam belum diatur.'}return}let days=Math.floor((new Date(todayISO())-new Date(v+'T00:00:00'))/86400000)+1;if(days<1){$('ageValue').textContent='— HST';$('phaseValue').textContent='Periksa tanggal';$('plantDateText').textContent='Tanggal tanam: '+dateFmt(v);if($('plantAgeDetail')){$('plantAgeDetail').textContent='— HST';$('plantPhaseDetail').textContent='Periksa tanggal';$('plantDateDetail').textContent='Tanggal tanam: '+dateFmt(v)}return}$('ageValue').textContent=days+' HST';$('phaseValue').textContent=days<=30?'Fase vegetatif':days<=60?'Vegetatif akhir':days<=90?'Awal generatif':'Fase generatif';$('plantDateText').textContent='Tanggal tanam: '+dateFmt(v);if($('plantAgeDetail')){$('plantAgeDetail').textContent=days+' HST';$('plantPhaseDetail').textContent=$('phaseValue').textContent;$('plantDateDetail').textContent='Tanggal tanam: '+dateFmt(v)}}
 function renderStats(){$('total').textContent=records.length;$('today').textContent=records.filter(x=>x.date===todayISO()).length}
 function renderRecent(){let a=sorted().slice(0,3);$('recentList').innerHTML=a.length?a.map(x=>`<div class="activity-row"><div><div class="activity-name">${esc(x.activity)}</div><div class="activity-sub">${esc(x.ingredient)}</div></div><span class="date-pill ${x.date===todayISO()?'':'old'}">${esc(dateFmt(x.date,true))}</span></div>`).join(''):'<div class="empty">Belum ada kegiatan tercatat.</div>'}
 function renderList(){let q=$('search').value.trim().toLowerCase(),a=sorted().filter(x=>(x.activity+' '+x.ingredient+' '+x.date).toLowerCase().includes(q));$('list').innerHTML=a.length?a.map((x,i)=>`<article class="item"><div class="itemtop"><span>No. ${i+1}</span><span>${esc(dateFmt(x.date))}</span></div><div class="item-title">${esc(x.activity)}</div><div class="item-sub">Jenis bahan aktif / produk: ${esc(x.ingredient)}</div><div class="itembuttons"><button class="secondary" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-delete="${esc(x.id)}">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada catatan yang cocok.</div>'}
@@ -340,7 +402,7 @@ $('doseRestoreBtn').onclick=()=>$('doseRestoreFile').click();$('doseRestoreFile'
 // Cuaca online Open-Meteo: tidak memerlukan API key.
 const WEATHER_COORD_KEY='alip_cabai_weather_coords_v1';
 const wxCode=code=>{
- if(code===0)return ['Cerah','☀️'];
+   if(code===0)return ['Cerah','☀️'];
  if([1,2].includes(code))return ['Cerah berawan','🌤️'];
  if(code===3)return ['Berawan','☁️'];
  if([45,48].includes(code))return ['Berkabut','🌫️'];
