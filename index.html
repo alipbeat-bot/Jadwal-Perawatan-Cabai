@@ -1,434 +1,279 @@
-<!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#174b5d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Alip Cabai</title>
-<style>
-:root{--navy:#123e50;--blue:#205d72;--teal:#39899a;--bg:#edf4f2;--ink:#203840;--muted:#71838a;--line:#e3eceb;--soft:#e8f4f2;--danger:#a83d3d;--shadow:0 5px 16px #19454e0d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:105px}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-weight:700}
-.hero{background:linear-gradient(135deg,var(--navy),var(--blue) 62%,#277a78);color:white;padding:22px 20px 26px;border-radius:0 0 26px 26px}
-.brand{font-size:23px;font-weight:800}.brand span{font-size:28px;margin-right:8px}.tagline{color:#d4e6e9;font-size:13px;margin:7px 0 18px}
-.age-card{background:#ffffff29;border:1px solid #ffffff30;border-radius:18px;padding:14px 16px}.age-label{font-size:13px;color:#e0eff0}.age-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0}.age-number{font-size:38px;font-weight:850}.phase{padding:6px 10px;border-radius:30px;background:#d9f4e7;color:#16764d;font-size:12px;font-weight:750}.plant-date{font-size:13px;color:#e0eff0}
-main{max-width:760px;margin:auto;padding:16px 14px}.view{display:none}.view.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}.stat,.panel{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat{min-height:98px}.stat-icon{font-size:23px;color:var(--teal)}.stat strong{display:block;font-size:29px;margin:5px 0 2px}.stat small,.note{color:var(--muted)}
-.panel{margin:9px 0}.panel h2{font-size:16px;margin:0 0 10px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}input,select,textarea{width:100%;border:1px solid #d5e1e2;border-radius:11px;padding:12px;background:white;color:var(--ink);outline:none;min-height:44px}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #39899a18}
-.primary{background:linear-gradient(110deg,var(--teal),var(--blue));color:white;width:100%;margin-top:14px}.secondary{background:var(--soft);color:var(--blue)}.danger{background:#fff0ef;color:var(--danger)}.text-btn{background:transparent;color:var(--blue);padding:7px;font-size:12px}
-.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick{background:linear-gradient(145deg,#f0f8f6,#e4f1ee);border:1px solid #dcebe7;color:var(--ink);border-radius:16px;min-height:108px;padding:13px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.quick .ico{font-size:31px;color:var(--teal);line-height:1}.quick strong{font-size:13px}.stats{gap:10px;margin:2px 0 12px}.stat{min-height:112px;padding:15px}.panel{padding:16px;margin:11px 0}.weather-panel{border:1px solid #dcebe8;background:linear-gradient(160deg,#fff 55%,#f0f8f6)}.weather-main{padding:12px 5px 16px}.weather-temp{font-size:48px}.weather-symbol{font-size:58px}.forecast-day{padding:10px 3px}.age-card{padding:16px 17px}
-.activity-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border:0;padding-bottom:0}.activity-name,.item-title{font-weight:750}.activity-sub,.item-sub{font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.date-pill{white-space:nowrap;border-radius:30px;background:#e1f5e9;color:#18804e;font-size:12px;font-weight:750;padding:6px 10px}.date-pill.old{background:#f0f1f1;color:#66777b}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.actions,.itembuttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.itembuttons button{font-size:12px;padding:8px 11px}.toolbar{display:flex;gap:8px;align-items:center}.toolbar input{flex:1;min-width:0}.item{border:1px solid var(--line);border-radius:15px;padding:13px;margin-top:10px}.itemtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.empty{text-align:center;color:var(--muted);padding:25px 8px}.note{font-size:12px;line-height:1.5;margin:8px 0}.hidden{display:none!important}
-.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.category{background:#f5faf9;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink)}.category span{font-size:22px}.category strong{display:block;margin-top:5px}.dose-detail{white-space:pre-wrap;line-height:1.5;font-size:13px;margin-top:7px}.result{background:#edf6f5;border-radius:13px;padding:13px;margin-top:12px}.result strong{font-size:21px;display:block;margin-top:3px}
-.bottom-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(9px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fffffff2;border:1px solid #e5eeee;border-radius:20px;padding:7px;box-shadow:0 8px 30px #163b4529;backdrop-filter:blur(12px)}.bottom-nav button{background:transparent;color:#73848a;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:11px}.bottom-nav .nav-ico{font-size:21px;line-height:1.1}.bottom-nav small{font-size:10px;font-weight:500}.bottom-nav button.selected{background:#e7f4f2;color:var(--blue)}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 8px}
-@media(min-width:600px){main{padding-top:22px}.hero{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}@media(max-width:390px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.age-number{font-size:34px}}
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alip Cabai — Tailwind + SVG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            agri: {
+              bg: '#0B1410',
+              surface: '#111C16',
+              surface2: '#16241C',
+              border: '#22352B',
+              primary: '#22C55E',
+              lime: '#86EFAC',
+              muted: '#8FA69B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-agri-bg text-[#E7F0EB] font-sans antialiased pb-24">
 
-.weather-place{font-size:12px;color:var(--muted);margin-top:-5px}
-.weather-main{display:flex;align-items:center;justify-content:space-between;padding:5px 4px 12px}
-.weather-temp{font-size:42px;font-weight:850;line-height:1.1;color:var(--navy)}
-.weather-desc{font-size:13px;color:var(--muted);margin-top:4px}
-.weather-symbol{font-size:48px}
-.weather-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.weather-metrics>div{background:#f0f7f6;border-radius:12px;padding:9px 7px;min-width:0}
-.weather-metrics span{display:block;font-size:11px;color:var(--muted)}
-.weather-metrics b{display:block;font-size:15px;margin-top:3px}
-.forecast-title{font-size:13px;font-weight:750;margin:14px 0 8px}
-.forecast-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.forecast-day{background:#f6faf9;border-radius:11px;text-align:center;padding:8px 3px;min-width:0}
-.forecast-day small{display:block;font-size:10px;color:var(--muted)}
-.forecast-day .ficon{font-size:20px;margin:4px 0}
-.forecast-day b{display:block;font-size:12px}
-.forecast-day span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
-.forecast-empty{grid-column:1/-1;color:var(--muted);font-size:12px;padding:8px 0}
-.weather-actions{margin-top:12px}
-.weather-actions button{width:100%}
-:root{
-  --navy:#064f3c;
-  --blue:#087653;
-  --teal:#15966f;
-  --bg:#edf4f0;
-  --ink:#183a30;
-  --muted:#6d8178;
-  --line:#dce9e2;
-  --soft:#e6f3ed;
-  --danger:#a83d3d;
-  --shadow:0 8px 24px rgba(12,68,48,.075);
-}
+  <!-- HEADER -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-[#052E16] via-[#14532D] to-[#166534] px-5 pt-6 pb-7 rounded-b-3xl border-b border-agri-border">
+    <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.28),transparent_70%)]"></div>
 
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding-bottom:116px;
-  -webkit-font-smoothing:antialiased;
-}
+    <!-- Brand + ikon daun SVG -->
+    <div class="relative flex items-center gap-2.5 font-bold text-lg mb-4">
+      <svg class="w-6 h-6 text-agri-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      Alip Cabai
+    </div>
 
-button,input,select,textarea{font:inherit}
-button{border-radius:14px;padding:13px 16px;font-weight:750}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:3px solid rgba(21,150,111,.25);
-  outline-offset:2px;
-}
+    <div class="relative bg-white/[0.07] border border-[#86EFAC]/20 backdrop-blur-md rounded-2xl p-4">
+      <p class="text-xs text-[#A7F3D0] mb-1.5">Usia tanaman saat ini</p>
+      <div class="flex items-center gap-2.5 mb-1.5">
+        <span class="text-4xl font-extrabold tracking-tight text-white">145 HST</span>
+        <span class="bg-yellow-400 text-yellow-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full">Fase generatif</span>
+      </div>
+      <p class="text-xs text-[#BBF7D0]">Tanggal tanam: 23/07/2026</p>
+    </div>
+  </header>
 
-/* Header hijau seperti referensi */
-.hero{
-  background:linear-gradient(145deg,#064b38 0%,#087451 62%,#159477 100%);
-  color:#fff;
-  padding:25px 20px 29px;
-  border-radius:0 0 30px 30px;
-  box-shadow:0 10px 28px rgba(4,70,48,.13);
-}
-.brand{font-size:25px;letter-spacing:-.4px;font-weight:850}
-.brand span{font-size:30px;margin-right:8px}
-.tagline{color:#d8eee4;font-size:14px;margin:5px 0 20px}
-.age-card{
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.23);
-  border-radius:20px;
-  padding:17px 18px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-}
-.age-label{font-size:14px;color:#e4f3ec}
-.age-line{gap:12px;margin:7px 0}
-.age-number{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:-1px}
-.phase{padding:7px 11px;font-size:12px}
-.plant-date{font-size:14px;color:#e2f1e9}
+  <main class="px-4 py-5 flex flex-col gap-4">
 
-/* Lebar konten dan kartu */
-main{max-width:760px;margin:auto;padding:17px 15px}
-.panel,.stat{
-  background:#fff;
-  border:1px solid rgba(220,233,226,.8);
-  border-radius:19px;
-  box-shadow:var(--shadow);
-}
-.panel{padding:18px;margin:12px 0}
-.panel h2{font-size:18px;line-height:1.3;font-weight:800;margin:0 0 13px}
-.panel-head{gap:12px}
-.stats{gap:12px;margin:3px 0 13px}
-.stat{min-height:120px;padding:17px}
-.stat-icon{font-size:25px;color:var(--teal)}
-.stat strong{font-size:34px;line-height:1.1;margin:8px 0 5px;font-weight:850}
-.stat small{font-size:14px;color:var(--muted)}
+    <!-- CUACA -->
+    <section class="bg-agri-surface border border-agri-border rounded-2xl shadow-xl p-4">
+      <div class="flex justify-between items-center mb-1">
+        <h2 class="text-[15px] font-bold flex items-center gap-1.5">
+          <!-- Ikon matahari -->
+          <svg class="w-4 h-4 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          Perkiraan cuaca kebun
+        </h2>
+        <button class="text-xs font-semibold text-agri-primary">Perbarui</button>
+      </div>
+      <p class="text-xs text-agri-muted mb-3.5">Lokasi kebun dari GPS</p>
 
-/* Kartu cuaca lebih dominan dan mudah dibaca */
-.weather-panel{
-  background:linear-gradient(155deg,#fff 48%,#f0f8f3);
-  border:1px solid #d7e9df;
-  padding:19px;
-}
-.weather-panel h2{font-size:18px}
-.weather-place{font-size:14px;margin:0 0 5px}
-.weather-main{padding:9px 4px 17px}
-.weather-temp{font-size:48px;font-weight:900;letter-spacing:-1.4px;color:#07583f}
-.weather-desc{font-size:14px;margin-top:6px}
-.weather-symbol{font-size:57px}
-.weather-metrics{gap:9px}
-.weather-metrics>div{
-  background:#edf7f2;
-  border:1px solid #e2f0e8;
-  border-radius:14px;
-  padding:12px 10px;
-}
-.weather-metrics span{font-size:12px}
-.weather-metrics b{font-size:16px;margin-top:5px}
-.forecast-title{font-size:15px;margin:17px 0 10px}
-.forecast-row{gap:6px}
-.forecast-day{
-  background:#f4f9f6;
-  border:1px solid #edf3ef;
-  border-radius:12px;
-  padding:10px 4px;
-}
-.forecast-day small{font-size:11px}
-.forecast-day .ficon{font-size:23px;margin:6px 0}
-.forecast-day b{font-size:12px}
-.forecast-day span{font-size:11px;line-height:1.3}
-.weather-actions{margin-top:15px}
-.weather-actions button{min-height:50px;font-size:15px}
-.weather-note,.note{font-size:13px;line-height:1.5}
+      <div class="flex justify-between items-center mb-3.5">
+        <div>
+          <p class="text-[40px] font-extrabold leading-none text-agri-lime">22°C</p>
+          <p class="text-[13px] text-agri-muted mt-1">Berkabut · Terasa 26°C</p>
+        </div>
+        <div class="w-16 h-16 rounded-2xl bg-agri-surface2 border border-agri-border flex items-center justify-center">
+          <!-- Ikon awan -->
+          <svg class="w-9 h-9 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </div>
+      </div>
 
-/* Akses cepat: tombol besar dengan area sentuh nyaman */
-.quick-grid{gap:12px}
-.quick{
-  min-height:122px;
-  padding:16px 10px;
-  border-radius:18px;
-  background:linear-gradient(145deg,#f1f9f5,#e4f2eb);
-  border:1px solid #dcece3;
-  gap:10px;
-}
-.quick .ico{font-size:37px;line-height:1.1;color:#07815c}
-.quick strong{font-size:15px;line-height:1.3;text-align:center}
-.category-grid{gap:11px}
-.category{
-  border-radius:16px;
-  padding:17px 14px;
-  min-height:105px;
-  font-size:15px;
-}
-.category span{font-size:28px}
-.category strong{font-size:15px;margin-top:7px}
-.category .note{font-size:12px}
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <div class="bg-agri-surface2 border border-agri-border rounded-xl p-2.5">
+          <p class="text-[11px] text-agri-muted mb-1 flex items-center gap-1">
+            <svg class="w-3 h-3 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            Hujan
+          </p>
+          <p class="text-sm font-bold">0 mm</p>
+        </div>
+        <div class="bg-agri-surface2 border border-agri-border rounded-xl p-2.5">
+          <p class="text-[11px] text-agri-muted mb-1 flex items-center gap-1">
+            <svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            Lembap
+          </p>
+          <p class="text-sm font-bold">100%</p>
+        </div>
+        <div class="bg-agri-surface2 border border-agri-border rounded-xl p-2.5">
+          <p class="text-[11px] text-agri-muted mb-1 flex items-center gap-1">
+            <svg class="w-3 h-3 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+            Angin
+          </p>
+          <p class="text-sm font-bold">3 km/jam</p>
+        </div>
+      </div>
 
-/* Riwayat dan form */
-.activity-row{padding:16px 0;gap:14px}
-.activity-name,.item-title{font-size:16px;font-weight:800}
-.activity-sub,.item-sub{font-size:14px;line-height:1.45}
-.date-pill{font-size:12px;padding:7px 11px}
-.item{border-radius:16px;padding:16px;margin-top:12px}
-.itemtop{font-size:13px}
-.itembuttons button{font-size:14px;padding:10px 14px}
-label{font-size:15px;margin:14px 0 7px}
-input,select,textarea{font-size:16px;min-height:50px;padding:13px 14px;border-radius:13px}
-.primary,.secondary,.danger{min-height:48px;font-size:15px}
-.primary{background:linear-gradient(110deg,#15966f,#087653)}
-.secondary{background:#e7f3ed;color:#086346}
-.text-btn{font-size:14px;padding:9px 10px;min-height:40px}
-.result{padding:16px;border-radius:15px}
-.result strong{font-size:25px}
-.dose-detail{font-size:14px;line-height:1.65}
+      <!-- Forecast 5 hari (ikon SVG) -->
+      <div class="grid grid-cols-5 gap-1.5 mb-3.5">
+        <!-- Hari ini: badai -->
+        <div class="text-center bg-agri-surface2 border border-agri-border rounded-xl py-2.5 px-1">
+          <p class="text-[10px] text-agri-muted mb-1">Hari ini</p>
+          <svg class="w-6 h-6 mx-auto text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/>
+            <path d="M13 11l-4 6h6l-4 6"/>
+          </svg>
+          <p class="text-[11px] font-bold mt-1">28°/21°</p>
+          <p class="text-[10px] text-sky-400 mt-0.5">100%</p>
+        </div>
+        <!-- Sel: hujan -->
+        <div class="text-center bg-agri-surface2 border border-agri-border rounded-xl py-2.5 px-1">
+          <p class="text-[10px] text-agri-muted mb-1">Sel</p>
+          <svg class="w-6 h-6 mx-auto text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.79a7 7 0 1 0-12.82 3.02"/>
+            <path d="M8 19v2M16 19v2M12 21v2"/>
+          </svg>
+          <p class="text-[11px] font-bold mt-1">29°/20°</p>
+          <p class="text-[10px] text-sky-400 mt-0.5">100%</p>
+        </div>
+        <!-- Rab: badai -->
+        <div class="text-center bg-agri-surface2 border border-agri-border rounded-xl py-2.5 px-1">
+          <p class="text-[10px] text-agri-muted mb-1">Rab</p>
+          <svg class="w-6 h-6 mx-auto text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/>
+            <path d="M13 11l-4 6h6l-4 6"/>
+          </svg>
+          <p class="text-[11px] font-bold mt-1">28°/20°</p>
+          <p class="text-[10px] text-sky-400 mt-0.5">100%</p>
+        </div>
+        <!-- Kam: hujan -->
+        <div class="text-center bg-agri-surface2 border border-agri-border rounded-xl py-2.5 px-1">
+          <p class="text-[10px] text-agri-muted mb-1">Kam</p>
+          <svg class="w-6 h-6 mx-auto text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.79a7 7 0 1 0-12.82 3.02"/>
+            <path d="M8 19v2M16 19v2M12 21v2"/>
+          </svg>
+          <p class="text-[11px] font-bold mt-1">29°/21°</p>
+          <p class="text-[10px] text-sky-400 mt-0.5">100%</p>
+        </div>
+        <!-- Jum: hujan ringan -->
+        <div class="text-center bg-agri-surface2 border border-agri-border rounded-xl py-2.5 px-1">
+          <p class="text-[10px] text-agri-muted mb-1">Jum</p>
+          <svg class="w-6 h-6 mx-auto text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.79a7 7 0 1 0-12.82 3.02"/>
+            <path d="M8 19v2M16 19v2"/>
+          </svg>
+          <p class="text-[11px] font-bold mt-1">29°/21°</p>
+          <p class="text-[10px] text-sky-400 mt-0.5">100%</p>
+        </div>
+      </div>
 
-/* Navigasi bawah lebih besar */
-.bottom-nav{
-  width:min(600px,calc(100% - 24px));
-  bottom:calc(8px + env(safe-area-inset-bottom));
-  border-radius:22px;
-  padding:8px;
-  gap:5px;
-  box-shadow:0 10px 32px rgba(15,57,43,.19);
-}
-.bottom-nav button{
-  border-radius:16px;
-  min-height:64px;
-  padding:9px 5px;
-  gap:4px;
-  font-size:13px;
-}
-.bottom-nav .nav-ico{font-size:26px;line-height:1.15}
-.bottom-nav small{font-size:11px}
-footer{font-size:12px;padding:20px 8px}
+      <button class="w-full bg-agri-primary/15 border border-agri-primary/30 text-agri-lime font-bold text-[13px] py-3 rounded-xl flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Gunakan lokasi kebun
+      </button>
+      <p class="text-[11px] text-agri-muted mt-2.5 leading-relaxed">
+        Sumber: Open-Meteo. Perkiraan dapat berubah; cek kondisi aktual di kebun sebelum penyiraman atau penyemprotan.
+      </p>
+    </section>
 
-/* Sedikit mengatur urutan beranda: cuaca tampil lebih awal */
-#homeView{display:none}
-#homeView.active{display:flex;flex-direction:column}
-#homeView>.weather-panel{order:1}
-#homeView>.stats{order:2}
-#homeView>section:has(#quickAdd){order:3}
-#homeView>section:has(#recentList){order:4}
-#homeView>section:has(#plantDate){order:5}
+    <!-- STATISTIK -->
+    <section class="grid grid-cols-2 gap-3">
+      <div class="bg-agri-surface border border-agri-border rounded-2xl shadow-xl p-4 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-agri-surface2 border border-agri-border flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-agri-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-agri-lime leading-none">2</p>
+          <p class="text-xs text-agri-muted mt-1">Total kegiatan</p>
+        </div>
+      </div>
+      <div class="bg-agri-surface border border-agri-border rounded-2xl shadow-xl p-4 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-agri-surface2 border border-agri-border flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-agri-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-agri-lime leading-none">0</p>
+          <p class="text-xs text-agri-muted mt-1">Kegiatan hari ini</p>
+        </div>
+      </div>
+    </section>
 
-/* Tablet dan layar kecil */
-@media(min-width:600px){
-  main{padding:22px 20px}
-  .hero{padding-top:29px;padding-bottom:31px}
-}
-@media(max-width:390px){
-  body{font-size:15px}
-  main{padding:13px 12px}
-  .hero{padding:21px 16px 24px}
-  .brand{font-size:23px}
-  .age-number{font-size:36px}
-  .panel{padding:15px;margin:10px 0}
-  .weather-panel{padding:15px}
-  .weather-temp{font-size:43px}
-  .weather-metrics{gap:6px}
-  .weather-metrics>div{padding:10px 7px}
-  .weather-metrics b{font-size:14px}
-  .forecast-row{gap:4px}
-  .forecast-day{padding:8px 2px}
-  .forecast-day b{font-size:11px}
-  .forecast-day span{font-size:10px}
-  .quick{min-height:110px}
-  .quick strong{font-size:14px}
-  .formgrid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-}
-@media(prefers-reduced-motion:no-preference){
-  button,.panel,.stat{transition:transform .16s ease,box-shadow .16s ease}
-  button:active{transform:scale(.98)}
-}
+    <!-- AKSES CEPAT -->
+    <section class="bg-agri-surface border border-agri-border rounded-2xl shadow-xl p-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-[15px] font-bold">Akses cepat</h2>
+        <button class="text-xs font-semibold text-agri-primary">Kelola kebun</button>
+      </div>
 
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <!-- Tambah -->
+        <button class="flex items-center gap-2.5 bg-agri-surface2 border border-agri-border hover:border-agri-primary/40 active:scale-[0.97] transition rounded-[14px] p-3.5 text-left">
+          <span class="w-10 h-10 rounded-[10px] bg-[#0D1712] border border-agri-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-agri-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <span class="text-[13px] font-bold leading-tight">Tambah kegiatan</span>
+        </button>
+        <!-- Riwayat -->
+        <button class="flex items-center gap-2.5 bg-agri-surface2 border border-agri-border hover:border-agri-primary/40 active:scale-[0.97] transition rounded-[14px] p-3.5 text-left">
+          <span class="w-10 h-10 rounded-[10px] bg-[#0D1712] border border-agri-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+            </svg>
+          </span>
+          <span class="text-[13px] font-bold leading-tight">Riwayat kegiatan</span>
+        </button>
+        <!-- Daftar dosis -->
+        <button class="flex items-center gap-2.5 bg-agri-surface2 border border-agri-border hover:border-agri-primary/40 active:scale-[0.97] transition rounded-[14px] p-3.5 text-left">
+          <span class="w-10 h-10 rounded-[10px] bg-[#0D1712] border border-agri-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>
+            </svg>
+          </span>
+          <span class="text-[13px] font-bold leading-tight">Daftar dosis</span>
+        </button>
+        <!-- Kalkulator -->
+        <button class="flex items-center gap-2.5 bg-agri-surface2 border border-agri-border hover:border-agri-primary/40 active:scale-[0.97] transition rounded-[14px] p-3.5 text-left">
+          <span class="w-10 h-10 rounded-[10px] bg-[#0D1712] border border-agri-border flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+            </svg>
+          </span>
+          <span class="text-[13px] font-bold leading-tight">Kalkulator dosis</span>
+        </button>
+      </div>
+    </section>
 
-/* Desain dashboard Alip Cabai mengikuti gambar referensi */
-:root{--navy:#075b3c;--blue:#087a4c;--teal:#15966b;--bg:#eaf5ef;--ink:#183b2f;--muted:#71827a;--line:#dcebe2;--soft:#e5f5ec;--shadow:0 7px 22px rgba(12,70,45,.09)}
-html,body{background:#eaf5ef}body{font-size:16px;line-height:1.5;padding-bottom:112px}
-.hero{background:linear-gradient(115deg,#00683d,#078d50 58%,#13a35f);padding:24px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #00683d22}
-.brand{font-size:25px;font-weight:850}.brand span{font-size:30px}.tagline{font-size:13px;margin:4px 0 17px;color:#d9f4e4}
-.age-card{background:#ffffff26;border:1px solid #ffffff38;border-radius:18px;padding:15px 16px}.age-number{font-size:42px;font-weight:900}.phase{background:#e0f7e8;color:#087342;border-radius:30px;padding:6px 10px}
-main{width:100%;max-width:780px;margin:0 auto;padding:12px 11px 18px}.view{display:none}.view.active{display:block}
-.panel,.stat{border:1px solid #e0eee6;border-radius:19px;box-shadow:var(--shadow);background:#fff}.panel{padding:17px;margin:10px 0}.panel h2{font-size:18px;font-weight:850;margin:0 0 12px}.panel-head{align-items:center}
-.weather-panel{padding:18px;background:#fff}.weather-panel h2{font-size:18px}.weather-place{font-size:14px;margin:0 0 5px}.weather-main{padding:8px 4px 15px}.weather-temp{font-size:50px;font-weight:900;color:#087345}.weather-desc{font-size:15px;color:#5f6f68}.weather-symbol{font-size:60px}.weather-metrics{gap:8px}.weather-metrics>div{background:#eaf7ef;border:1px solid #e1f0e7;border-radius:14px;padding:11px 8px}.weather-metrics span{font-size:12px}.weather-metrics b{font-size:16px}.forecast-title{font-size:15px;font-weight:850}.forecast-row{gap:5px}.forecast-day{background:#eff8f2;border:1px solid #e7f2eb;border-radius:12px;padding:9px 3px}.forecast-day small{font-size:11px}.forecast-day .ficon{font-size:23px}.forecast-day b{font-size:12px}.forecast-day span{font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.stat{min-height:116px;padding:15px}.stat-icon{font-size:25px;color:#078b55}.stat strong{font-size:34px;color:#087447}.stat small{font-size:14px}
-.quick-grid{gap:10px}.quick{min-height:112px;border-radius:17px;background:linear-gradient(145deg,#effaf3,#def3e6);border:1px solid #dcefe3;padding:14px 8px}.quick .ico{font-size:36px;color:#078b55}.quick strong{font-size:15px;font-weight:850}
-.activity-row{padding:14px 0}.activity-name{font-size:16px}.activity-sub{font-size:13px}.item{border-radius:15px;padding:14px}
-.plant-summary{background:#eaf7ef;border:1px solid #d9eee1;border-radius:16px;padding:15px;margin:8px 0 16px}.plant-summary strong{font-size:38px;color:#087345}.plant-summary .age-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-input,select,textarea{font-size:16px;min-height:49px;border-radius:13px}label{font-size:14px}.primary{background:linear-gradient(110deg,#11985d,#087747)}.secondary{background:#e6f5ec;color:#087345}
-.bottom-nav{width:calc(100% - 22px);max-width:760px;grid-template-columns:repeat(3,minmax(0,1fr));bottom:calc(8px + env(safe-area-inset-bottom));padding:8px;border-radius:22px;box-shadow:0 8px 28px #144a2b2b}.bottom-nav button{min-height:65px;border-radius:16px;font-size:13px;padding:8px 4px}.bottom-nav .nav-ico{font-size:25px}.bottom-nav button.selected{background:#d9f5e3;color:#087345}.bottom-nav small{font-size:11px}
-footer{font-size:11px;padding:18px 8px}
-@media(max-width:390px){main{padding:10px 9px}.hero{padding:21px 15px 20px}.age-number{font-size:37px}.panel{padding:14px;margin:9px 0}.weather-panel{padding:14px}.weather-temp{font-size:44px}.weather-metrics{gap:5px}.weather-metrics>div{padding:9px 6px}.weather-metrics b{font-size:13px}.forecast-day{padding:8px 2px}.forecast-day b{font-size:10px}.forecast-day span{font-size:9px}.quick{min-height:103px}.quick strong{font-size:14px}}
+    <p class="text-center text-[11px] text-agri-muted px-5">
+      Data disimpan di browser HP ini. Cadangkan data secara berkala agar tetap aman.
+    </p>
+  </main>
 
-</style></head><body>
-<header class="hero"><div class="brand"><span>🌱</span>Alip Cabai</div><div class="tagline">Dashboard perawatan tanaman cabai</div>
-<section class="age-card"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><span class="age-number" id="ageValue">— HST</span><span class="phase" id="phaseValue">Isi tanggal tanam</span></div><div class="plant-date" id="plantDateText">Tanggal tanam belum diatur</div></section></header>
-<main>
-<section class="view active" id="homeView">
-<section class="panel weather-panel">
- <div class="panel-head"><h2>☀️ Perkiraan cuaca kebun</h2><button class="text-btn" id="weatherRefresh">Perbarui</button></div>
- <div class="weather-place" id="weatherPlace">Lokasi kebun belum diatur</div>
- <div class="weather-main">
-  <div><div class="weather-temp" id="weatherTemp">—°</div><div class="weather-desc" id="weatherDesc">Tekan tombol lokasi untuk melihat cuaca</div></div>
-  <div class="weather-symbol" id="weatherSymbol">🌤️</div>
- </div>
- <div class="weather-metrics">
-  <div><span>🌧️ Hujan</span><b id="weatherRain">—</b></div>
-  <div><span>💧 Lembap</span><b id="weatherHumidity">—</b></div>
-  <div><span>💨 Angin</span><b id="weatherWind">—</b></div>
- </div>
- <div class="forecast-title">Prakiraan 5 hari</div><div class="forecast-row" id="forecastDays"><div class="forecast-empty">Data cuaca akan tampil di sini.</div></div>
- <div class="weather-actions"><button class="secondary" id="weatherLocate">📍 Gunakan lokasi kebun</button></div>
- <div class="note" id="weatherNote">Cuaca memerlukan koneksi internet dan izin lokasi. Prakiraan bukan pengganti pengamatan langsung di lahan.</div>
-</section>
-<div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="total">0</strong><small>Total kegiatan</small></div><div class="stat"><div class="stat-icon">▣</div><strong id="today">0</strong><small>Kegiatan hari ini</small></div></div>
+  <!-- BOTTOM NAV -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md bg-agri-surface/90 backdrop-blur-xl border border-agri-border rounded-2xl shadow-2xl flex justify-around p-2.5 z-10">
+    <button class="flex-1 flex flex-col items-center gap-0.5 py-2 rounded-xl bg-agri-primary/15 border border-agri-primary/30">
+      <svg class="w-5 h-5 text-agri-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="text-[11px] font-semibold text-agri-lime">Beranda</span>
+      <span class="text-[9px] text-agri-muted">Ringkasan</span>
+    </button>
+    <button class="flex-1 flex flex-col items-center gap-0.5 py-2 rounded-xl">
+      <svg class="w-5 h-5 text-agri-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      <span class="text-[11px] font-semibold text-agri-muted">Data Tanam</span>
+      <span class="text-[9px] text-agri-muted">Usia tanaman</span>
+    </button>
+    <button class="flex-1 flex flex-col items-center gap-0.5 py-2 rounded-xl">
+      <svg class="w-5 h-5 text-agri-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+      </svg>
+      <span class="text-[11px] font-semibold text-agri-muted">Riwayat</span>
+      <span class="text-[9px] text-agri-muted">Kegiatan</span>
+    </button>
+  </nav>
 
-<section class="panel"><div class="panel-head"><h2>Akses cepat</h2><span class="note">Kelola kebun</span></div><div class="quick-grid"><button class="quick" id="quickAdd"><span class="ico">＋</span><strong>Tambah kegiatan</strong></button><button class="quick" id="quickHistory"><span class="ico">📋</span><strong>Riwayat kegiatan</strong></button><button class="quick" id="quickDose"><span class="ico">🧪</span><strong>Daftar dosis</strong></button><button class="quick" id="quickCalc"><span class="ico">🧮</span><strong>Kalkulator dosis</strong></button></div></section>
-
-</section>
-<section class="view" id="plantView">
-<section class="panel"><h2>Data Tanam</h2><div class="plant-summary"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><strong id="plantAgeDetail">— HST</strong><span class="phase" id="plantPhaseDetail">Isi tanggal tanam</span></div><div class="note" id="plantDateDetail">Tanggal tanam belum diatur.</div></div><label for="plantDate">Tanggal tanam</label><input id="plantDate" type="date"><p class="note">Usia tanaman dihitung otomatis berdasarkan tanggal tanam yang disimpan.</p><button class="secondary" id="savePlantDate">Simpan tanggal tanam</button></section>
-</section>
-<section class="view" id="historyView">
-<section class="panel"><div class="panel-head"><h2>Riwayat terbaru</h2><span class="note">3 kegiatan terakhir</span></div><div id="recentList"></div></section>
-<section class="panel"><div class="panel-head"><h2>Daftar kegiatan</h2><button class="secondary" id="newActivity">+ Tambah</button></div><div class="toolbar"><input id="search" type="search" placeholder="Cari kegiatan atau bahan aktif…"><button class="secondary" id="exportBtn">Ekspor Excel</button></div><div id="list"></div><div class="actions"><button class="secondary" id="backupBtn">Cadangkan data</button><button class="secondary" id="restoreBtn">Pulihkan data</button><input class="hidden" id="restoreFile" type="file" accept="application/json"></div></section>
-<section class="panel hidden" id="formPanel"><h2 id="formTitle">Tambah kegiatan</h2><form id="entryForm"><div class="formgrid"><div><label for="date">Tanggal</label><input id="date" type="date" required></div><div><label for="activity">Kegiatan</label><input id="activity" maxlength="160" placeholder="Contoh: Penyemprotan tanaman" required></div><div class="full"><label for="ingredient">Jenis bahan aktif / produk</label><input id="ingredient" maxlength="160" placeholder="Contoh: Fungisida – mankozeb" required></div></div><button class="primary" id="saveBtn" type="submit">Simpan kegiatan</button><div class="actions hidden" id="cancelWrap"><button class="secondary" id="cancelEdit" type="button">Batal edit</button></div></form></section>
-</section>
-<section class="view" id="doseView">
-<section class="panel"><h2>Jenis obat dan nutrisi</h2><p class="note">Pilih kelompok untuk melihat daftar produk. Isi dosis berdasarkan label kemasan.</p><div class="category-grid" id="categoryGrid"></div></section>
-<section class="panel hidden" id="doseListPanel"><div class="panel-head"><h2 id="categoryTitle">Daftar produk</h2><button class="secondary" id="backCategories">Kembali</button></div><input id="doseSearch" type="search" placeholder="Cari nama obat atau bahan aktif…"><div id="doseList"></div><button class="primary" id="addDoseBtn">+ Tambah obat sendiri</button></section>
-<section class="panel hidden" id="doseFormPanel"><h2 id="doseFormTitle">Tambah obat</h2><form id="doseForm"><label for="doseName">Nama dagang obat</label><input id="doseName" maxlength="120" required placeholder="Contoh: nama produk"><label for="doseCategory">Jenis obat</label><select id="doseCategory" required></select><label for="doseActive">Bahan aktif</label><input id="doseActive" maxlength="160" placeholder="Isi sesuai label kemasan"><label for="doseRate">Dosis sesuai label</label><input id="doseRate" maxlength="120" placeholder="Contoh: 1 ml/liter atau sesuai label"><label for="doseTarget">Sasaran hama/penyakit</label><input id="doseTarget" maxlength="180" placeholder="Isi sesuai label produk"><label for="doseNotes">Catatan penggunaan</label><textarea id="doseNotes" rows="3" maxlength="1000" placeholder="Interval, peringatan, atau catatan label"></textarea><button class="primary" type="submit">Simpan obat</button><div class="actions"><button class="secondary" id="cancelDoseForm" type="button">Batal</button></div></form></section>
-<section class="panel"><h2>Kalkulator takaran</h2><p class="note">Masukkan dosis per liter dari label produk. Kalkulator hanya mengalikan takaran; perhatikan batas dan petunjuk label.</p><label for="calcDose">Dosis per liter (ml)</label><input id="calcDose" type="number" min="0" step="any" placeholder="Contoh: 1"><label for="calcTank">Volume air (liter)</label><input id="calcTank" type="number" min="0" step="any" value="16"><div class="result"><small>Perkiraan jumlah produk</small><strong id="calcResult">—</strong><small>Hasil dalam ml. Untuk produk berbentuk gram, ikuti satuan label.</small></div></section>
-<section class="panel"><h2>Cadangan daftar obat</h2><div class="actions"><button class="secondary" id="doseBackup">Ekspor daftar obat</button><button class="secondary" id="doseRestoreBtn">Impor daftar obat</button><input class="hidden" id="doseRestoreFile" type="file" accept="application/json"></div></section>
-</section><footer>Data disimpan di browser HP ini. Cadangkan data secara berkala agar tetap aman.</footer></main>
-<nav class="bottom-nav">
-<button class="selected" data-view="homeView"><span class="nav-ico">⌂</span><strong>Beranda</strong><small>Ringkasan</small></button>
-<button data-view="plantView"><span class="nav-ico">🌱</span><strong>Data Tanam</strong><small>Usia tanaman</small></button>
-<button data-view="historyView"><span class="nav-ico">◴</span><strong>Riwayat</strong><small>Kegiatan</small></button>
-</nav>
-<script>
-(()=>{
-'use strict';
-const KEY='jadwal_kegiatan_v1',DOSE_KEY='alip_cabai_doses_v1',PLANT_KEY='alip_cabai_plant_date_v1';
-const CATEGORIES=['Insektisida','Fungisida','Akarisida','Bakterisida','Perekat & Perata','Nutrisi Tanaman'];
-const $=id=>document.getElementById(id),todayISO=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let records=[],doses=[],editId=null,editDoseId=null,currentCategory='';
-function readArray(k){try{let x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
-function dateFmt(s,short=false){if(!s)return '';let [y,m,d]=s.split('-');return short?`${d} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+m-1]}`:`${d}/${m}/${y}`}
-function sorted(){return [...records].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0))}
-function updateAge(){let v=$('plantDate').value,age='— HST',phase='Isi tanggal tanam',dateText='Tanggal tanam belum diatur';if(v){let days=Math.floor((new Date(todayISO())-new Date(v+'T00:00:00'))/86400000)+1;dateText='Tanggal tanam: '+dateFmt(v);if(days<1)phase='Periksa tanggal';else{age=days+' HST';phase=days<=30?'Fase vegetatif':days<=60?'Vegetatif akhir':days<=90?'Awal generatif':'Fase generatif'}}$('ageValue').textContent=age;$('phaseValue').textContent=phase;$('plantDateText').textContent=dateText;if($('plantAgeDetail')){$('plantAgeDetail').textContent=age;$('plantPhaseDetail').textContent=phase;$('plantDateDetail').textContent=dateText}}
-function renderStats(){$('total').textContent=records.length;$('today').textContent=records.filter(x=>x.date===todayISO()).length}
-function renderRecent(){let el=$('recentList');if(!el)return;let a=sorted().slice(0,3);el.innerHTML=a.length?a.map(x=>`<div class="activity-row"><div><div class="activity-name">${esc(x.activity)}</div><div class="activity-sub">${esc(x.ingredient)}</div></div><span class="date-pill ${x.date===todayISO()?'':'old'}">${esc(dateFmt(x.date,true))}</span></div>`).join(''):'<div class="empty">Belum ada kegiatan tercatat.</div>'}
-function renderList(){let q=$('search').value.trim().toLowerCase(),a=sorted().filter(x=>(x.activity+' '+x.ingredient+' '+x.date).toLowerCase().includes(q));$('list').innerHTML=a.length?a.map((x,i)=>`<article class="item"><div class="itemtop"><span>No. ${i+1}</span><span>${esc(dateFmt(x.date))}</span></div><div class="item-title">${esc(x.activity)}</div><div class="item-sub">Jenis bahan aktif / produk: ${esc(x.ingredient)}</div><div class="itembuttons"><button class="secondary" data-edit="${esc(x.id)}">Edit</button><button class="danger" data-delete="${esc(x.id)}">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada catatan yang cocok.</div>'}
-function renderAll(){renderStats();renderRecent();renderList()}
-function saveRecords(){localStorage.setItem(KEY,JSON.stringify(records));renderAll()}
-function saveDoses(){localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList()}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('selected',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelector('.bottom-nav').onclick=e=>{let b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)};
-function resetForm(){editId=null;$('entryForm').reset();$('date').value=todayISO();$('formTitle').textContent='Tambah kegiatan';$('saveBtn').textContent='Simpan kegiatan';$('cancelWrap').classList.add('hidden')}
-function openNewActivity(){resetForm();$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}
-$('quickAdd').onclick=()=>{showView('historyView');openNewActivity()};$('quickHistory').onclick=()=>showView('historyView');$('newActivity').onclick=openNewActivity;$('quickDose').onclick=()=>showView('doseView');$('quickCalc').onclick=()=>{showView('doseView');$('calcDose').scrollIntoView({behavior:'smooth',block:'center'})};const seeAll=$('seeAll');if(seeAll)seeAll.onclick=()=>showView('historyView');
-$('entryForm').onsubmit=e=>{e.preventDefault();let d={date:$('date').value,activity:$('activity').value.trim(),ingredient:$('ingredient').value.trim()};if(!d.date||!d.activity||!d.ingredient)return;if(editId){let i=records.findIndex(x=>String(x.id)===String(editId));if(i>=0)records[i]={...records[i],...d}}else records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...d,created:Date.now()});saveRecords();resetForm();$('formPanel').classList.add('hidden')};
-$('cancelEdit').onclick=()=>{$('formPanel').classList.add('hidden');resetForm()};
-$('list').onclick=e=>{let ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-delete]');if(ed){let x=records.find(r=>String(r.id)===ed.dataset.edit);if(!x)return;editId=x.id;$('date').value=x.date;$('activity').value=x.activity;$('ingredient').value=x.ingredient;$('formTitle').textContent='Edit kegiatan';$('saveBtn').textContent='Simpan perubahan';$('cancelWrap').classList.remove('hidden');$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}if(dl){let x=records.find(r=>String(r.id)===dl.dataset.delete);if(x&&confirm('Hapus catatan "'+x.activity+'"?')){records=records.filter(r=>String(r.id)!==String(x.id));saveRecords()}}};
-$('search').oninput=renderList;
-$('savePlantDate').onclick=()=>{let v=$('plantDate').value;if(!v)return alert('Pilih tanggal tanam terlebih dahulu.');localStorage.setItem(PLANT_KEY,v);updateAge();alert('Tanggal tanam berhasil disimpan.')};$('plantDate').onchange=updateAge;
-function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-$('exportBtn').onclick=()=>{if(!records.length)return alert('Belum ada data untuk diekspor.');let c=v=>`<td>${esc(v)}</td>`,t=`<html><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>No</th><th>Tanggal</th><th>Kegiatan</th><th>Jenis Bahan Aktif / Produk</th></tr>${sorted().map((x,i)=>`<tr>${c(i+1)}${c(dateFmt(x.date))}${c(x.activity)}${c(x.ingredient)}</tr>`).join('')}</table></body></html>`;download(new Blob(['\ufeff',t],{type:'application/vnd.ms-excel;charset=utf-8'}),'Jadwal_Kegiatan_'+todayISO()+'.xls')};
-$('backupBtn').onclick=()=>download(new Blob([JSON.stringify({records,plantDate:$('plantDate').value},null,2)],{type:'application/json'}),'Cadangan_Alip_Cabai_'+todayISO()+'.json');
-$('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let p=JSON.parse(await f.text()),a=Array.isArray(p)?p:p.records;if(!Array.isArray(a)||!a.every(x=>x.date&&x.activity&&x.ingredient))throw 0;if(confirm('Pulihkan cadangan? Catatan kegiatan yang ada akan diganti.')){records=a;localStorage.setItem(KEY,JSON.stringify(records));if(!Array.isArray(p)&&p.plantDate){$('plantDate').value=p.plantDate;localStorage.setItem(PLANT_KEY,p.plantDate);updateAge()}renderAll();alert('Data berhasil dipulihkan.')}}catch{alert('File cadangan tidak valid.')}e.target.value=''};
-$('doseCategory').innerHTML=CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join('');
-$('categoryGrid').innerHTML=CATEGORIES.map((c,i)=>`<button class="category" type="button" data-category="${esc(c)}"><span>${['🐛','🍃','🔬','🦠','💧','🌱'][i]}</span><strong>${esc(c)}</strong><small class="note">Lihat daftar produk</small></button>`).join('');
-function openCategory(c){currentCategory=c;$('categoryTitle').textContent=c;$('doseListPanel').classList.remove('hidden');$('doseFormPanel').classList.add('hidden');renderDoseList();$('doseListPanel').scrollIntoView({behavior:'smooth'})}
-$('categoryGrid').onclick=e=>{let b=e.target.closest('[data-category]');if(b)openCategory(b.dataset.category)};
-$('backCategories').onclick=()=>{$('doseListPanel').classList.add('hidden');$('doseFormPanel').classList.add('hidden')};
-function renderDoseList(){if(!currentCategory)return;let q=$('doseSearch').value.trim().toLowerCase(),a=doses.filter(x=>x.category===currentCategory&&(x.name+' '+(x.active||'')+' '+(x.target||'')).toLowerCase().includes(q));$('doseList').innerHTML=a.length?a.map(x=>`<article class="item"><div class="item-title">${esc(x.name)}</div><div class="item-sub">Bahan aktif: ${esc(x.active||'Belum diisi')}</div><div class="dose-detail"><b>Dosis:</b> ${esc(x.rate||'Belum diisi — periksa label kemasan')}<br><b>Sasaran:</b> ${esc(x.target||'Belum diisi')}<br><b>Catatan:</b> ${esc(x.notes||'-')}</div><div class="itembuttons"><button class="secondary" data-dose-edit="${esc(x.id)}">Edit</button><button class="danger" data-dose-delete="${esc(x.id)}">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada produk dalam kelompok ini. Tekan “Tambah obat sendiri”.</div>'}
-$('doseSearch').oninput=renderDoseList;
-function resetDoseForm(){$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory||CATEGORIES[0];$('doseFormPanel').classList.add('hidden')}
-$('addDoseBtn').onclick=()=>{$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory;$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})};$('cancelDoseForm').onclick=resetDoseForm;
-$('doseForm').onsubmit=e=>{e.preventDefault();let d={name:$('doseName').value.trim(),category:$('doseCategory').value,active:$('doseActive').value.trim(),rate:$('doseRate').value.trim(),target:$('doseTarget').value.trim(),notes:$('doseNotes').value.trim()};if(!d.name)return;if(editDoseId){let i=doses.findIndex(x=>String(x.id)===String(editDoseId));if(i>=0)doses[i]={...doses[i],...d}}else doses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...d});currentCategory=d.category;saveDoses();$('categoryTitle').textContent=currentCategory;resetDoseForm();renderDoseList()};
-$('doseList').onclick=e=>{let ed=e.target.closest('[data-dose-edit]'),dl=e.target.closest('[data-dose-delete]');if(ed){let x=doses.find(r=>String(r.id)===ed.dataset.doseEdit);if(!x)return;editDoseId=x.id;$('doseName').value=x.name;$('doseCategory').value=x.category;$('doseActive').value=x.active||'';$('doseRate').value=x.rate||'';$('doseTarget').value=x.target||'';$('doseNotes').value=x.notes||'';$('doseFormTitle').textContent='Edit obat';$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})}if(dl){let x=doses.find(r=>String(r.id)===dl.dataset.doseDelete);if(x&&confirm('Hapus '+x.name+' dari daftar?')){doses=doses.filter(r=>String(r.id)!==String(x.id));saveDoses()}}};
-function updateCalc(){let d=$('calcDose').value,v=$('calcTank').value;$('calcResult').textContent=d!==''&&v!==''&&+d>=0&&+v>=0?(+d*+v).toLocaleString('id-ID',{maximumFractionDigits:3})+' ml':'—'}$('calcDose').oninput=updateCalc;$('calcTank').oninput=updateCalc;
-$('doseBackup').onclick=()=>{if(!doses.length)return alert('Belum ada daftar obat untuk diekspor.');download(new Blob([JSON.stringify(doses,null,2)],{type:'application/json'}),'Cadangan_Dosis_Obat_'+todayISO()+'.json')};
-$('doseRestoreBtn').onclick=()=>$('doseRestoreFile').click();$('doseRestoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=JSON.parse(await f.text());if(!Array.isArray(a)||!a.every(x=>x.name&&x.category&&CATEGORIES.includes(x.category)))throw 0;if(confirm('Impor daftar obat? Daftar yang ada akan diganti.')){doses=a;localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList();alert('Daftar obat berhasil diimpor.')}}catch{alert('File daftar obat tidak valid.')}e.target.value=''};
-
-// Cuaca online Open-Meteo: tidak memerlukan API key.
-const WEATHER_COORD_KEY='alip_cabai_weather_coords_v1';
-const wxCode=code=>{
- if(code===0)return ['Cerah','☀️'];
- if([1,2].includes(code))return ['Cerah berawan','🌤️'];
- if(code===3)return ['Berawan','☁️'];
- if([45,48].includes(code))return ['Berkabut','🌫️'];
- if([51,53,55,56,57].includes(code))return ['Gerimis','🌦️'];
- if([61,63,65,66,67,80,81,82].includes(code))return ['Hujan','🌧️'];
- if([71,73,75,77,85,86].includes(code))return ['Salju','❄️'];
- if([95,96,99].includes(code))return ['Hujan petir','⛈️'];
- return ['Kondisi berubah','🌥️'];
-};
-const dayLabel=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short'});
-async function loadWeather(lat,lon,label){
- $('weatherPlace').textContent=label||'Lokasi kebun';
- $('weatherDesc').textContent='Mengambil data cuaca…';
- $('weatherNote').textContent='Memuat prakiraan dari layanan cuaca online.';
- try{
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`;
-  const response=await fetch(url);
-  if(!response.ok)throw new Error('Layanan cuaca tidak merespons.');
-  const data=await response.json(),c=data.current,d=data.daily;
-  const [desc,icon]=wxCode(c.weather_code);
-  $('weatherTemp').textContent=Math.round(c.temperature_2m)+'°C';
-  $('weatherDesc').textContent=desc+' · Terasa '+Math.round(c.apparent_temperature)+'°C';
-  $('weatherSymbol').textContent=icon;
-  $('weatherRain').textContent=Math.round(c.precipitation||0)+' mm';
-  $('weatherHumidity').textContent=Math.round(c.relative_humidity_2m)+'%';
-  $('weatherWind').textContent=Math.round(c.wind_speed_10m)+' km/jam';
-  $('forecastDays').innerHTML=d.time.map((date,i)=>{
-   const [label,ico]=wxCode(d.weather_code[i]);
-   return `<div class="forecast-day"><small>${i===0?'Hari ini':dayLabel(date)}</small><div class="ficon">${ico}</div><b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</b><span>Hujan ${d.precipitation_probability_max[i]??0}%</span></div>`;
-  }).join('');
-  $('weatherNote').textContent='Sumber: Open-Meteo. Perkiraan dapat berubah; cek kondisi aktual di kebun sebelum penyiraman atau penyemprotan.';
- }catch(err){
-  $('weatherDesc').textContent='Cuaca belum dapat dimuat';
-  $('weatherNote').textContent='Periksa koneksi internet, lalu tekan Perbarui. '+(err.message||'');
- }
-}
-function requestWeatherLocation(){
- if(!navigator.geolocation){alert('Browser ini tidak mendukung lokasi.');return}
- $('weatherDesc').textContent='Meminta izin lokasi…';
- navigator.geolocation.getCurrentPosition(pos=>{
-  const {latitude,longitude}=pos.coords;
-  const saved={lat:latitude,lon:longitude,label:'Lokasi kebun dari GPS'};
-  localStorage.setItem(WEATHER_COORD_KEY,JSON.stringify(saved));
-  loadWeather(latitude,longitude,saved.label);
- },err=>{
-  const msg=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs Alip Cabai.':err.code===2?'Lokasi tidak tersedia. Coba lagi di area terbuka.':'Permintaan lokasi terlalu lama. Coba lagi.';
-  $('weatherDesc').textContent=msg;
-  $('weatherNote').textContent='Anda dapat mencoba kembali tombol Gunakan lokasi kebun.';
- },{enableHighAccuracy:true,timeout:15000,maximumAge:600000});
-}
-$('weatherLocate').onclick=requestWeatherLocation;
-$('weatherRefresh').onclick=()=>{
- try{const saved=JSON.parse(localStorage.getItem(WEATHER_COORD_KEY)||'null');if(saved&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon))loadWeather(saved.lat,saved.lon,saved.label);else requestWeatherLocation()}
- catch{requestWeatherLocation()}
-};
-try{
- const savedWeather=JSON.parse(localStorage.getItem(WEATHER_COORD_KEY)||'null');
- if(savedWeather&&Number.isFinite(savedWeather.lat)&&Number.isFinite(savedWeather.lon))loadWeather(savedWeather.lat,savedWeather.lon,savedWeather.label);
-}catch{}
-
-records=readArray(KEY);doses=readArray(DOSE_KEY);let saved=localStorage.getItem(PLANT_KEY);if(saved)$('plantDate').value=saved;updateAge();$('date').value=todayISO();renderAll();updateCalc();
-})();
-</script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-</body></html>
+</body>
+</html>
