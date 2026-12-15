@@ -269,7 +269,18 @@ input,select,textarea{font-size:16px;min-height:49px;border-radius:13px}label{fo
 footer{font-size:11px;padding:18px 8px}
 @media(max-width:390px){main{padding:10px 9px}.hero{padding:21px 15px 20px}.age-number{font-size:37px}.panel{padding:14px;margin:9px 0}.weather-panel{padding:14px}.weather-temp{font-size:44px}.weather-metrics{gap:5px}.weather-metrics>div{padding:9px 6px}.weather-metrics b{font-size:13px}.forecast-day{padding:8px 2px}.forecast-day b{font-size:10px}.forecast-day span{font-size:9px}.quick{min-height:103px}.quick strong{font-size:14px}}
 
+
+/* Splash screen profesional Alip Cabai */
+#alipSplash{position:fixed;inset:0;z-index:99999;background:#064b2d;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;overflow:hidden}
+#alipSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#alipSplash img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#alipSplash .splash-loading-line{position:absolute;left:23%;right:23%;bottom:9.2%;height:3px;border-radius:10px;background:rgba(255,255,255,.24);overflow:hidden;box-shadow:0 0 12px rgba(150,255,100,.22)}
+#alipSplash .splash-loading-line:after{content:"";display:block;width:38%;height:100%;border-radius:10px;background:#b5ff52;animation:alipLoading 1.15s ease-in-out infinite alternate}
+@keyframes alipLoading{from{transform:translateX(0)}to{transform:translateX(165%)}}
+@media(prefers-reduced-motion:reduce){#alipSplash{transition:none}#alipSplash .splash-loading-line:after{animation:none;width:65%}}
+
 </style></head><body>
+<div id="alipSplash" role="status" aria-label="Memuat aplikasi Alip Cabai"><img src="./splash-alip-cabai.webp" alt="Alip Cabai — Smart Chili Farming" fetchpriority="high"><span class="splash-loading-line" aria-hidden="true"></span></div>
 <header class="hero"><div class="brand"><span>🌱</span>Alip Cabai</div><div class="tagline">Dashboard perawatan tanaman cabai</div>
 <section class="age-card"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><span class="age-number" id="ageValue">— HST</span><span class="phase" id="phaseValue">Isi tanggal tanam</span></div><div class="plant-date" id="plantDateText">Tanggal tanam belum diatur</div></section></header>
 <main>
@@ -305,6 +316,17 @@ footer{font-size:11px;padding:18px 8px}
 </section>
 <section class="view" id="doseView">
 <section class="panel"><h2>Jenis obat dan nutrisi</h2><p class="note">Pilih kelompok untuk melihat daftar produk. Isi dosis berdasarkan label kemasan.</p><div class="category-grid" id="categoryGrid"></div></section>
+<section class="panel" id="onlineDosePanel">
+ <h2>🔎 Cari produk secara online</h2>
+ <p class="note">Cari nama dagang atau bahan aktif. Hasil berasal dari pencarian web, dengan prioritas SIMPES Kementan. Periksa sumber dan label sebelum menyimpan dosis.</p>
+ <label for="onlineDoseQuery">Nama produk / bahan aktif</label>
+ <div class="toolbar"><input id="onlineDoseQuery" type="search" placeholder="Contoh: Avidor atau imidakloprid"><button class="primary" id="onlineDoseSearch" type="button" style="width:auto;margin:0;white-space:nowrap">Cari</button></div>
+ <label for="workerEndpoint">Alamat Cloudflare Worker</label>
+ <input id="workerEndpoint" type="url" placeholder="https://nama-worker.nama-akun.workers.dev">
+ <p class="note">Masukkan alamat Worker setelah selesai diterbitkan. Alamat ini disimpan di HP ini.</p>
+ <div id="onlineDoseStatus" class="note" aria-live="polite">Hubungkan Worker untuk mengaktifkan pencarian online.</div>
+ <div id="onlineDoseResults"></div>
+</section>
 <section class="panel hidden" id="doseListPanel"><div class="panel-head"><h2 id="categoryTitle">Daftar produk</h2><button class="secondary" id="backCategories">Kembali</button></div><input id="doseSearch" type="search" placeholder="Cari nama obat atau bahan aktif…"><div id="doseList"></div><button class="primary" id="addDoseBtn">+ Tambah obat sendiri</button></section>
 <section class="panel hidden" id="doseFormPanel"><h2 id="doseFormTitle">Tambah obat</h2><form id="doseForm"><label for="doseName">Nama dagang obat</label><input id="doseName" maxlength="120" required placeholder="Contoh: nama produk"><label for="doseCategory">Jenis obat</label><select id="doseCategory" required></select><label for="doseActive">Bahan aktif</label><input id="doseActive" maxlength="160" placeholder="Isi sesuai label kemasan"><label for="doseRate">Dosis sesuai label</label><input id="doseRate" maxlength="120" placeholder="Contoh: 1 ml/liter atau sesuai label"><label for="doseTarget">Sasaran hama/penyakit</label><input id="doseTarget" maxlength="180" placeholder="Isi sesuai label produk"><label for="doseNotes">Catatan penggunaan</label><textarea id="doseNotes" rows="3" maxlength="1000" placeholder="Interval, peringatan, atau catatan label"></textarea><button class="primary" type="submit">Simpan obat</button><div class="actions"><button class="secondary" id="cancelDoseForm" type="button">Batal</button></div></form></section>
 <section class="panel"><h2>Kalkulator takaran</h2><p class="note">Masukkan dosis per liter dari label produk. Kalkulator hanya mengalikan takaran; perhatikan batas dan petunjuk label.</p><label for="calcDose">Dosis per liter (ml)</label><input id="calcDose" type="number" min="0" step="any" placeholder="Contoh: 1"><label for="calcTank">Volume air (liter)</label><input id="calcTank" type="number" min="0" step="any" value="16"><div class="result"><small>Perkiraan jumlah produk</small><strong id="calcResult">—</strong><small>Hasil dalam ml. Untuk produk berbentuk gram, ikuti satuan label.</small></div></section>
@@ -355,6 +377,31 @@ $('categoryGrid').onclick=e=>{let b=e.target.closest('[data-category]');if(b)ope
 $('backCategories').onclick=()=>{$('doseListPanel').classList.add('hidden');$('doseFormPanel').classList.add('hidden')};
 function renderDoseList(){if(!currentCategory)return;let q=$('doseSearch').value.trim().toLowerCase(),a=doses.filter(x=>x.category===currentCategory&&(x.name+' '+(x.active||'')+' '+(x.target||'')).toLowerCase().includes(q));$('doseList').innerHTML=a.length?a.map(x=>`<article class="item"><div class="item-title">${esc(x.name)}</div><div class="item-sub">Bahan aktif: ${esc(x.active||'Belum diisi')}</div><div class="dose-detail"><b>Dosis:</b> ${esc(x.rate||'Belum diisi — periksa label kemasan')}<br><b>Sasaran:</b> ${esc(x.target||'Belum diisi')}<br><b>Catatan:</b> ${esc(x.notes||'-')}</div><div class="itembuttons"><button class="secondary" data-dose-edit="${esc(x.id)}">Edit</button><button class="danger" data-dose-delete="${esc(x.id)}">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada produk dalam kelompok ini. Tekan “Tambah obat sendiri”.</div>'}
 $('doseSearch').oninput=renderDoseList;
+// Pencarian online melalui Cloudflare Worker. Hasil web bukan pengganti label resmi.
+const WORKER_KEY='alip_cabai_worker_url_v1';
+$('workerEndpoint').value=localStorage.getItem(WORKER_KEY)||'';
+$('workerEndpoint').onchange=()=>{localStorage.setItem(WORKER_KEY,$('workerEndpoint').value.trim().replace(/\/$/,''));$('onlineDoseStatus').textContent='Alamat Worker disimpan di HP ini.'};
+function safeHttpUrl(u){try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return ''}}
+$('onlineDoseSearch').onclick=async()=>{
+ const q=$('onlineDoseQuery').value.trim(),base=$('workerEndpoint').value.trim().replace(/\/$/,'');
+ if(!q){alert('Masukkan nama produk atau bahan aktif.');return}
+ if(!base){$('onlineDoseStatus').textContent='Masukkan alamat Cloudflare Worker terlebih dahulu.';return}
+ if(!safeHttpUrl(base)){$('onlineDoseStatus').textContent='Alamat Worker harus diawali https://';return}
+ localStorage.setItem(WORKER_KEY,base);$('onlineDoseStatus').textContent='Sedang mencari sumber online…';$('onlineDoseResults').innerHTML='';$('onlineDoseSearch').disabled=true;
+ try{
+  const r=await fetch(base+'/search?q='+encodeURIComponent(q),{headers:{'Accept':'application/json'}});
+  if(!r.ok)throw new Error('Worker merespons HTTP '+r.status);
+  const data=await r.json();if(!data.ok)throw new Error(data.error||'Pencarian gagal.');
+  const items=Array.isArray(data.results)?data.results:[];
+  $('onlineDoseStatus').textContent=items.length?`Ditemukan ${items.length} sumber. Periksa setiap sumber sebelum menggunakan informasinya.`:'Belum ditemukan hasil. Coba nama dagang atau bahan aktif lain.';
+  $('onlineDoseResults').innerHTML=items.map((x,i)=>{const url=safeHttpUrl(x.url);return `<article class="item"><div class="item-title">${esc(x.title||'Hasil pencarian')}</div><div class="item-sub">${esc(x.source||'Sumber web')}</div><div class="dose-detail">${esc(x.snippet||'Tidak ada ringkasan dari sumber.')}</div><div class="itembuttons">${url?`<button class="secondary" type="button" data-online-open="${i}">Buka sumber</button>`:''}<button class="secondary" type="button" data-online-use="${i}">Isi nama produk</button></div></article>`}).join('');
+  window.__alipOnlineResults=items;
+ }catch(err){$('onlineDoseStatus').textContent='Tidak dapat mencari: '+(err.message||'Periksa koneksi dan alamat Worker.');}
+ finally{$('onlineDoseSearch').disabled=false}
+};
+$('onlineDoseQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('onlineDoseSearch').click()});
+$('onlineDoseResults').onclick=e=>{const op=e.target.closest('[data-online-open]'),use=e.target.closest('[data-online-use]'),arr=window.__alipOnlineResults||[];if(op){const x=arr[+op.dataset.onlineOpen],u=x&&safeHttpUrl(x.url);if(u)window.open(u,'_blank','noopener')}if(use){const x=arr[+use.dataset.onlineUse];if(!x)return;$('doseName').value=(x.title||$('onlineDoseQuery').value).slice(0,120);$('doseCategory').value=currentCategory||CATEGORIES[0];$('doseActive').value='';$('doseRate').value='';$('doseTarget').value='';$('doseNotes').value='Sumber online: '+(x.url||'')+'\nVerifikasi bahan aktif, dosis, sasaran, komoditas cabai, dan nomor pendaftaran pada label/SIMPES sebelum digunakan.';editDoseId=null;$('doseFormTitle').textContent='Lengkapi data produk';$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})}};
+
 function resetDoseForm(){$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory||CATEGORIES[0];$('doseFormPanel').classList.add('hidden')}
 $('addDoseBtn').onclick=()=>{$('doseForm').reset();editDoseId=null;$('doseFormTitle').textContent='Tambah obat';$('doseCategory').value=currentCategory;$('doseFormPanel').classList.remove('hidden');$('doseFormPanel').scrollIntoView({behavior:'smooth'})};$('cancelDoseForm').onclick=resetDoseForm;
 $('doseForm').onsubmit=e=>{e.preventDefault();let d={name:$('doseName').value.trim(),category:$('doseCategory').value,active:$('doseActive').value.trim(),rate:$('doseRate').value.trim(),target:$('doseTarget').value.trim(),notes:$('doseNotes').value.trim()};if(!d.name)return;if(editDoseId){let i=doses.findIndex(x=>String(x.id)===String(editDoseId));if(i>=0)doses[i]={...doses[i],...d}}else doses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...d});currentCategory=d.category;saveDoses();$('categoryTitle').textContent=currentCategory;resetDoseForm();renderDoseList()};
@@ -428,6 +475,11 @@ try{
 }catch{}
 
 records=readArray(KEY);doses=readArray(DOSE_KEY);let saved=localStorage.getItem(PLANT_KEY);if(saved)$('plantDate').value=saved;updateAge();$('date').value=todayISO();renderAll();updateCalc();
+// Tutup splash setelah antarmuka awal selesai disiapkan.
+const splash=$('alipSplash');
+const hideSplash=()=>{if(splash)splash.classList.add('is-hidden');};
+window.addEventListener('load',()=>setTimeout(hideSplash,1100),{once:true});
+setTimeout(hideSplash,4500);
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
