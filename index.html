@@ -303,10 +303,37 @@ footer{font-size:11px;padding:18px 8px}
 </section>
 <div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="total">0</strong><small>Total kegiatan</small></div><div class="stat"><div class="stat-icon">▣</div><strong id="today">0</strong><small>Kegiatan hari ini</small></div></div>
 
-<section class="panel"><div class="panel-head"><h2>Akses cepat</h2><span class="note">Kelola kebun</span></div><div class="quick-grid"><button class="quick" id="quickAdd"><span class="ico">＋</span><strong>Tambah kegiatan</strong></button><button class="quick" id="quickHistory"><span class="ico">📋</span><strong>Riwayat kegiatan</strong></button><button class="quick" id="quickDose"><span class="ico">🧪</span><strong>Daftar dosis</strong></button><button class="quick" id="quickCalc"><span class="ico">🧮</span><strong>Kalkulator dosis</strong></button></div></section>
+<section class="panel"><div class="panel-head"><h2>Akses cepat</h2><span class="note">Kelola kebun</span></div><div class="quick-grid"><button class="quick" id="quickAdd"><span class="ico">＋</span><strong>Tambah kegiatan</strong></button><button class="quick" id="quickHistory"><span class="ico">📋</span><strong>Riwayat kegiatan</strong></button><button class="quick" id="quickDose"><span class="ico">🧪</span><strong>Daftar dosis</strong></button><button class="quick" id="quickCalc"><span class="ico">🧮</span><strong>Kalkulator dosis</strong></button><button class="quick" id="quickAI"><span class="ico">🤖</span><strong>AI Dokter Cabai</strong></button>/div></section>
 
 </section>
-<section class="view" id="plantView">
+
+<section class="view" id="aiView">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🤖 AI Dokter Tanaman Cabai</h2>
+      <button class="text-btn" id="aiBack" type="button">Kembali</button>
+    </div>
+    <p class="note">Pilih foto tanaman cabai untuk diperiksa oleh Gemini AI.</p>
+
+    <label for="aiPhoto">Foto tanaman cabai</label>
+    <input id="aiPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+
+    <img id="aiPreview" class="hidden" alt="Foto tanaman"
+      style="width:100%;max-height:300px;object-fit:contain;border-radius:14px;margin-top:12px">
+
+    <label for="aiQuestion">Pertanyaan tambahan (opsional)</label>
+    <textarea id="aiQuestion" rows="3" maxlength="1000"
+      placeholder="Contoh: Mengapa daun cabai saya menguning?"></textarea>
+
+    <button class="primary" id="aiAnalyze" type="button">Analisis Foto Tanaman</button>
+
+    <p class="note" id="aiStatus" aria-live="polite">Pilih foto terlebih dahulu.</p>
+    <div class="dose-detail" id="aiAnswer" style="white-space:pre-wrap"></div>
+    <p class="note">Hasil AI merupakan dugaan awal. Periksa kondisi tanaman secara langsung sebelum melakukan tindakan.</p>
+  </section>
+</section>
+
+  <section class="view" id="plantView">
 <section class="panel"><h2>Data Tanam</h2><div class="plant-summary"><div class="age-label">Usia tanaman saat ini</div><div class="age-line"><strong id="plantAgeDetail">— HST</strong><span class="phase" id="plantPhaseDetail">Isi tanggal tanam</span></div><div class="note" id="plantDateDetail">Tanggal tanam belum diatur.</div></div><label for="plantDate">Tanggal tanam</label><input id="plantDate" type="date"><p class="note">Usia tanaman dihitung otomatis berdasarkan tanggal tanam yang disimpan.</p><button class="secondary" id="savePlantDate">Simpan tanggal tanam</button></section>
 </section>
 <section class="view" id="historyView">
@@ -357,7 +384,88 @@ function saveRecords(){localStorage.setItem(KEY,JSON.stringify(records));renderA
 function saveDoses(){localStorage.setItem(DOSE_KEY,JSON.stringify(doses));renderDoseList()}
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('selected',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelector('.bottom-nav').onclick=e=>{let b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)};
-function resetForm(){editId=null;$('entryForm').reset();$('date').value=todayISO();$('formTitle').textContent='Tambah kegiatan';$('saveBtn').textContent='Simpan kegiatan';$('cancelWrap').classList.add('hidden')}
+
+// AI Dokter Cabai - Gemini melalui Cloudflare Worker
+const AI_WORKER_URL = 'https://ai-dokter-cabai.alipbeat.workers.dev';
+let aiPhotoFile = null;
+
+$('quickAI').onclick = () => showView('aiView');
+$('aiBack').onclick = () => showView('homeView');
+
+$('aiPhoto').onchange = () => {
+  aiPhotoFile = $('aiPhoto').files[0] || null;
+  $('aiAnswer').textContent = '';
+
+  if (!aiPhotoFile) {
+    $('aiPreview').classList.add('hidden');
+    return;
+  }
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(aiPhotoFile.type)) {
+    alert('Gunakan foto JPG, PNG, atau WEBP.');
+    $('aiPhoto').value = '';
+    aiPhotoFile = null;
+    $('aiPreview').classList.add('hidden');
+    return;
+  }
+
+  if (aiPhotoFile.size > 8 * 1024 * 1024) {
+    alert('Ukuran foto maksimal 8 MB.');
+    $('aiPhoto').value = '';
+    aiPhotoFile = null;
+    $('aiPreview').classList.add('hidden');
+    return;
+  }
+
+  $('aiPreview').src = URL.createObjectURL(aiPhotoFile);
+  $('aiPreview').classList.remove('hidden');
+};
+
+$('aiAnalyze').onclick = async () => {
+  if (!aiPhotoFile) {
+    $('aiStatus').textContent = 'Pilih foto tanaman cabai terlebih dahulu.';
+    return;
+  }
+
+  const btn = $('aiAnalyze');
+  btn.disabled = true;
+  $('aiStatus').textContent = 'Gemini sedang menganalisis foto...';
+  $('aiAnswer').textContent = '';
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(new Error('Foto gagal dibaca.'));
+      reader.readAsDataURL(aiPhotoFile);
+    });
+
+    const response = await fetch(AI_WORKER_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        imageBase64: base64,
+        mimeType: aiPhotoFile.type,
+        question: $('aiQuestion').value.trim()
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Analisis gagal. Coba lagi.');
+    }
+
+    $('aiAnswer').textContent = data.answer || 'Belum ada hasil analisis.';
+    $('aiStatus').textContent = 'Analisis selesai. Periksa juga kondisi tanaman secara langsung.';
+  } catch (err) {
+    $('aiStatus').textContent = 'Gagal menganalisis: ' + (err.message || 'Periksa koneksi internet.');
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+  function resetForm(){editId=null;$('entryForm').reset();$('date').value=todayISO();$('formTitle').textContent='Tambah kegiatan';$('saveBtn').textContent='Simpan kegiatan';$('cancelWrap').classList.add('hidden')}
 function openNewActivity(){resetForm();$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}
 $('quickAdd').onclick=()=>{showView('historyView');openNewActivity()};$('quickHistory').onclick=()=>showView('historyView');$('newActivity').onclick=openNewActivity;$('quickDose').onclick=()=>showView('doseView');$('quickCalc').onclick=()=>{showView('doseView');$('calcDose').scrollIntoView({behavior:'smooth',block:'center'})};const seeAll=$('seeAll');if(seeAll)seeAll.onclick=()=>showView('historyView');
 $('entryForm').onsubmit=e=>{e.preventDefault();let d={date:$('date').value,activity:$('activity').value.trim(),ingredient:$('ingredient').value.trim()};if(!d.date||!d.activity||!d.ingredient)return;if(editId){let i=records.findIndex(x=>String(x.id)===String(editId));if(i>=0)records[i]={...records[i],...d}}else records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...d,created:Date.now()});saveRecords();resetForm();$('formPanel').classList.add('hidden')};
